@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nhà sách Mão · since 1974 (bản demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--max:1200px;--r:24px;--r2:16px;--gold:#E7C176;--gold2:#F2D497;--moss:#1D362E;--paper:#F4EEE2;--paper2:#EAE2D2;--bad:#D9634E}
+.t-dark{--ink:#EFE6D2;--mute:#B4C6BC;--dim:#A3B8AD;--card:#264639;--card2:#30574A;--line:rgba(239,230,210,.13);--acc:#E7C176;--field:#152A23;--pbg:#E7C176;--pfg:#1D362E;--pbg2:#F2D497;color:var(--ink)}
+.t-light{--ink:#1D362E;--mute:#46594F;--dim:#53655C;--card:#FFFFFF;--card2:#EFE8DA;--line:rgba(29,54,46,.14);--acc:#76500F;--field:#FFFFFF;--pbg:#1D362E;--pfg:#F4EEE2;--pbg2:#2C5244;color:var(--ink)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--moss);font:400 16px/1.65 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.art .st{fill:var(--sbg,#1D362E)}
+.bg-moss{background:#1D362E;--sbg:#1D362E}
+.bg-deep{background:#152A23;--sbg:#152A23}
+.bg-cream{background:#F7F2E8;--sbg:#F7F2E8}
+.bg-sage{background:#E4E8DC;--sbg:#E4E8DC}
+h1,h2,h3,h4{text-wrap:balance}
+:focus-visible{outline:3px solid var(--acc,#E7C176);outline-offset:3px;border-radius:6px}
+.field input:focus-visible,.field textarea:focus-visible,.search input:focus-visible{outline-offset:1px}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}html{scroll-behavior:auto}.stage figure{transform:none}.tl .card{opacity:1!important;transform:none!important}}
+
+/* header */
+.demo{background:var(--gold);color:var(--moss);font-size:13px;font-weight:600;text-align:center;padding:7px 16px}
+header.top{position:sticky;top:0;z-index:40;background:rgba(29,54,46,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:68px}
+.brand img{height:40px;width:auto}
+.links{display:flex;gap:2px;margin-left:auto}
+.links a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--mute);padding:8px 13px;border-radius:999px;transition:.2s}
+.links a:hover,.links a.on{color:var(--ink);background:var(--card)}
+.cartbtn{display:flex;align-items:center;gap:8px;border:0;background:var(--card2);padding:9px 16px;border-radius:999px;font-weight:600;font-size:14.5px;cursor:pointer}
+.cartbtn b{background:var(--gold);color:var(--moss);min-width:22px;height:22px;border-radius:99px;display:grid;place-items:center;font-size:12px}
+.menubtn{display:none;border:0;background:var(--card);width:42px;height:42px;border-radius:12px;cursor:pointer}
+.menubtn span{display:block;width:18px;height:2px;background:var(--ink);margin:4px auto;border-radius:2px}
+.mob{display:none}
+.mob.on{display:block;position:fixed;inset:68px 0 auto 0;background:var(--moss);z-index:39;padding:12px 16px 20px;border-bottom:1px solid var(--line)}
+.mob a{display:block;padding:13px 12px;text-decoration:none;font-weight:600;border-radius:12px}
+
+/* shared */
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:14px 22px;font-weight:600;font-size:15.5px;text-decoration:none;cursor:pointer;transition:.2s}
+.btn.pri{background:var(--pbg);color:var(--pfg)}.btn.pri:hover{background:var(--pbg2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.ghost:hover{background:var(--card2)}
+.btn.sm{padding:10px 16px;font-size:14px;border-radius:12px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.eyebrow:before{content:"";width:24px;height:1.5px;background:currentColor}
+.inter .art{max-width:280px;color:var(--gold)}
+.fst{display:flex;gap:14px;align-items:center;margin-top:18px;color:var(--mute);font-style:italic;font-size:14px}
+.fst .art{width:58px;height:auto;color:#F2D497;flex:none}
+.ask .art-spines{position:absolute;right:16px;bottom:16px;width:120px;height:auto;color:var(--gold);opacity:.35}
+.ask .btn{align-self:flex-start}
+.orn{display:flex;justify-content:center;margin:48px 0 0;color:var(--acc)}
+.orn .art{width:46px;height:auto;--sbg:#F7F2E8}
+.lore-quote{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;margin:18px 0 64px;padding:12px;background:#fff;border-radius:24px}
+.lore-quote img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px}
+.lore-quote blockquote{margin:0;padding:8px 16px 8px 0}
+.lore-quote .vq{font-size:clamp(24px,2.6vw,34px);line-height:1.3;font-weight:600;letter-spacing:-.015em;margin:12px 0 14px}
+.lore-quote .by{font-size:14px;color:var(--mute);margin:0}
+@media (max-width:680px){.lore-quote{grid-template-columns:1fr;gap:16px}.lore-quote blockquote{padding:0 8px 8px}}
+
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.02em}
+section.sec{padding:96px 0}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:40px}
+.shead h2{font-size:clamp(32px,3.8vw,48px);line-height:1.12;margin:14px 0 0;max-width:680px}
+
+.shead p{max-width:420px;color:var(--mute);margin:0}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);text-decoration:none;margin:2px 4px 0 0}
+.chip:hover{background:color-mix(in srgb,var(--acc) 28%,transparent)}
+.chip.pend{background:var(--card2);color:var(--mute)}
+.cap{font-size:12px;color:var(--dim);margin-top:8px}
+.more{font-weight:600;font-size:14.5px;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.more:hover{color:var(--acc)}
+
+.btn,.cartbtn,.radios label,.pills a{min-height:44px}
+.pills a{display:inline-flex;align-items:center}
+.menubtn{width:44px;height:44px}
+.items a{display:inline-flex;align-items:center;min-height:44px}
+.brand{display:inline-flex;align-items:center;min-height:44px}
+/* hero */
+.hero{padding:64px 0 56px}
+.hgrid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+h1{font-size:clamp(36px,4.3vw,60px);line-height:1.05;letter-spacing:-.03em;margin:20px 0 22px}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{font-size:18px;color:var(--mute);max-width:520px;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hphoto{position:relative}
+.hphoto>img{width:100%;aspect-ratio:4/3.3;object-fit:cover;border-radius:32px}
+.notice{position:absolute;right:-18px;bottom:-26px;max-width:290px;background:var(--paper);color:var(--moss);border-radius:20px;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.notice b{display:block;font-size:15px;margin-bottom:2px}
+.notice p{margin:0;font-size:13.5px;line-height:1.5}
+.notice small{display:block;margin-top:6px;font-size:12px;color:#4A5E54}
+.idx{display:grid;grid-template-columns:repeat(3,1fr) 1.3fr;gap:0;margin-top:72px;border-top:1px solid var(--line)}
+.idx a{display:flex;flex-direction:column;gap:4px;padding:22px 24px 6px;text-decoration:none;border-left:1px solid var(--line);min-height:44px;transition:.2s}
+.idx a:first-child{border-left:0;padding-left:0}
+.idx small{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.idx b{font-size:18px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.idx a:hover b{color:var(--gold)}
+.idx .covers{display:flex;gap:6px;margin-top:6px}
+.idx .covers img{width:34px;height:50px;object-fit:cover;border-radius:4px}
+/* interlude: cầu thang */
+.inter{display:grid;grid-template-columns:300px 1fr;gap:64px;align-items:center;padding-bottom:88px;margin-bottom:88px;border-bottom:1px solid var(--line)}
+.inter .art{width:100%;max-width:300px;height:auto;color:var(--gold)}
+.inter q{display:block;font-size:clamp(28px,3.4vw,44px);line-height:1.2;font-weight:600;letter-spacing:-.02em;quotes:"“" "”";margin:16px 0 18px}
+.inter p{color:var(--mute);max-width:520px;margin:0}
+.next{display:flex;justify-content:flex-end;margin-top:40px}
+.next a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--line)}
+.next a:hover{color:var(--acc);border-color:var(--acc)}
+/* chapter I pinned timeline */
+.pin{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.pinbox{position:sticky;top:92px;height:calc(100vh - 120px);min-height:520px;display:flex;flex-direction:column;justify-content:center;padding:12px 0}
+.pinbox h2{font-size:clamp(32px,3.6vw,46px);line-height:1.12;margin:14px 0 18px}
+.pinbox h2 span{color:var(--acc)}
+.stage{position:relative;flex:1;max-height:420px;min-height:240px;border-radius:24px;overflow:hidden;background:var(--card2)}
+.stage figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .6s,transform .8s;transform:scale(1.03)}
+.stage figure.on{opacity:1;transform:none}
+.stage img{width:100%;height:100%;object-fit:cover}
+.stage .doorpane{display:grid;place-items:center;height:100%;background:var(--card2)}
+.stage .doorpane .art{height:78%;width:auto;color:var(--ink);--sbg:var(--card2)}
+.stage figcaption{position:absolute;left:12px;bottom:12px;font-size:12px;background:rgba(18,34,29,.75);color:#EFE6D2;padding:4px 10px;border-radius:99px}
+.stage figure:after{content:"";position:absolute;inset:0 0 auto auto;width:70%;height:45%;background:radial-gradient(at 100% 0,rgba(10,20,17,.55),transparent 70%);pointer-events:none}
+.yearbig{position:absolute;z-index:1;right:18px;top:14px;font-size:clamp(40px,4.4vw,64px);font-weight:700;letter-spacing:-.03em;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.45);line-height:1}
+.prog{display:flex;gap:6px;margin-top:16px}
+.prog i{flex:1;height:4px;border-radius:4px;background:var(--line);transition:.3s}
+.prog i.on{background:var(--acc)}
+.tl{list-style:none;margin:0;padding:8vh 0 12vh}
+.tl li{min-height:46vh;display:flex;align-items:center}
+.tl .card{background:var(--card);border-radius:20px;padding:28px 30px;box-shadow:0 1px 0 var(--line);opacity:.4;transform:translateX(8px);transition:.4s;width:100%}
+.tl li.on .card{opacity:1;transform:none;box-shadow:0 18px 44px rgba(29,54,46,.12)}
+.tl .y{font-size:15px;font-weight:700;color:var(--acc);letter-spacing:.02em}
+.tl h3{font-size:26px;margin:6px 0 10px;line-height:1.25}
+.tl p{margin:0 0 14px;color:var(--mute)}
+.tl li.now .card{border:1.5px dashed color-mix(in srgb,var(--acc) 60%,transparent)}
+.tl .thumb{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.stat{padding:28px 24px 8px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat strong{display:block;font-size:52px;font-weight:600;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.stat span{display:block;font-size:14.5px;color:var(--mute);margin-top:10px}
+.stat a{display:inline-block;font-size:12px;color:var(--dim);margin-top:6px;text-decoration:none}
+.stat a:hover{color:var(--acc)}
+
+/* chapter II stories */
+.feat{display:grid;grid-template-columns:1.15fr 1fr;gap:40px}
+.fbig img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:18px 0 8px}
+.meta .d{color:var(--dim);letter-spacing:0;text-transform:none;font-weight:500}
+.fbig h3{font-size:28px;line-height:1.25;margin:0 0 10px}
+.fbig p{color:var(--mute);margin:0 0 14px}
+.slist{display:grid;gap:0}
+.si{display:grid;grid-template-columns:112px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.si:last-child{border-bottom:1px solid var(--line)}
+.si img,.si .num{width:112px;height:112px;object-fit:cover;border-radius:14px}
+.si .num{display:grid;place-items:center;background:var(--card);color:var(--gold);font-weight:700;font-size:30px;letter-spacing:-.02em;line-height:1;text-align:center}
+.si .num small{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-top:4px}
+.si .meta{margin:0 0 4px}
+.si h4{margin:0 0 4px;font-size:17.5px;line-height:1.35}
+.si p{margin:0 0 6px;color:var(--mute);font-size:14px}
+.slist .more{font-size:13.5px}
+
+/* góc nhỏ ký ức */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:12px}
+.bento figure{margin:0;position:relative;border-radius:18px;overflow:hidden;background:var(--card2)}
+.bento img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.bento figure:hover img{transform:scale(1.04)}
+.bento .w2{grid-column:span 2}.bento .h2{grid-row:span 2}
+.bento figcaption,.almgrid figcaption{position:absolute;left:10px;bottom:10px;font-size:11.5px;background:rgba(18,34,29,.72);padding:3px 9px;border-radius:99px;color:#EFE6D2}
+.memo{display:grid;grid-template-columns:1fr 1.1fr;gap:0;margin-top:20px;background:var(--card);border-radius:var(--r);overflow:hidden}
+.memo .side{padding:32px;background:var(--card2);display:flex;flex-direction:column;gap:16px}
+.memo .side img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px}
+.memo h3{margin:0;font-size:22px}
+.memo .side>p{margin:0;color:var(--mute);font-size:14.5px}
+.memo form{padding:32px}
+.mems{display:grid;gap:10px;max-height:260px;overflow:auto}
+.mem{background:var(--card);border-radius:14px;padding:14px 16px}
+.mem p{margin:0 0 6px;font-size:15px}
+.mem small{color:var(--mute);font-size:12.5px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:13.5px;font-weight:600;color:var(--mute)}
+.field input,.field textarea,.field select{width:100%;background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;transition:.2s;color:var(--ink)}
+.field textarea{min-height:100px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--acc)}
+.field.bad input,.field.bad textarea{border-color:var(--bad)}
+.field .err{display:none;font-size:12.5px;color:var(--bad)}
+.field.bad .err{display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:12.5px;color:var(--dim);margin:8px 0 0}
+
+/* chapter III */
+.heir{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.heir img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px}
+.hfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 14px}
+.heir h3{font-size:clamp(28px,3vw,40px);line-height:1.15;margin:12px 0 6px}
+.heir .sub{color:var(--acc);font-weight:600;margin:0 0 14px}
+.heir p{color:var(--mute);margin:0 0 14px}
+.alm{margin-top:72px}
+.almhead{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:24px}
+.almhead p{color:var(--mute);margin:0}
+.almhead h3{font-size:clamp(28px,3vw,40px);line-height:1.15;margin:12px 0 0}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fact{background:var(--card);border-radius:14px;padding:12px 14px}
+.fact b{display:block;font-size:17px}
+.fact span{font-size:13px;color:var(--mute)}
+.almgrid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:230px 230px;gap:12px}
+.almgrid figure{margin:0;border-radius:18px;overflow:hidden;position:relative}
+.almgrid figure:first-child{grid-row:span 2}
+.almgrid img{width:100%;height:100%;object-fit:cover}
+
+/* shop */
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:24px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{border:0;background:rgba(29,54,46,.08);padding:9px 16px;min-height:44px;border-radius:99px;font-weight:500;font-size:14px;cursor:pointer;color:var(--ink)}
+.filters button.on{background:var(--moss);color:var(--paper)}
+.search{position:relative;flex:0 1 320px}
+.search input{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:11px 18px 11px 42px;outline:none;color:var(--ink)}
+.search input:focus{border-color:var(--moss)}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.book{background:#fff;border-radius:22px;padding:12px;display:flex;flex-direction:column;transition:.25s}
+.book:hover{box-shadow:0 14px 40px rgba(29,54,46,.12);transform:translateY(-3px)}
+.book .cv{background:#F1ECE1;border-radius:14px;aspect-ratio:3/3.6;display:grid;place-items:center;padding:18px;cursor:pointer;border:0;width:100%;position:relative}
+.book .cv img{max-height:100%;width:auto;border-radius:4px;box-shadow:0 10px 22px rgba(0,0,0,.18)}
+.ph{width:66%;aspect-ratio:2/3;border-radius:6px;background:var(--moss);color:var(--gold);display:grid;place-items:center;text-align:center;padding:12px;font-weight:600;font-size:13px;line-height:1.4}
+.tag{position:absolute;top:10px;left:10px;font-size:11.5px;font-weight:600;background:#fff;padding:3px 9px;border-radius:99px}
+.tag.sold{background:var(--moss);color:var(--paper)}
+.book .in{padding:14px 6px 4px;display:flex;flex-direction:column;flex:1}
+.book .g{font-size:12px;color:#6b7d74;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.book h3{font-size:16px;line-height:1.35;margin:4px 0 2px;letter-spacing:-.01em}
+.book .a{font-size:13.5px;color:#6b7d74;margin:0 0 12px}
+.book .bt{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.book .p{font-weight:700;font-size:17px}
+.add{border:0;background:var(--moss);color:var(--paper);border-radius:12px;padding:9px 14px;min-height:44px;font-weight:600;font-size:13.5px;cursor:pointer}
+.add:hover{background:#2f5a4b}
+.add[disabled]{background:#cfc6b4;color:#6b7d74;cursor:not-allowed}
+.ask{background:var(--moss);color:var(--paper);border-radius:22px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;position:relative;overflow:hidden}
+.ask h3{margin:0;font-size:22px;line-height:1.25}
+.ask p{margin:8px 0 0;color:#A9BDB2;font-size:14.5px}
+.ask .btn{position:relative;background:var(--gold);color:var(--moss)}
+.empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--mute)}
+.shopnote{margin-top:22px;font-size:13px;color:var(--dim)}
+
+/* press */
+.press{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pc{background:var(--card);border-radius:20px;padding:22px 24px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:.2s;min-height:220px}
+.pc:hover{background:var(--card2);transform:translateY(-2px)}
+.pc .top{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--dim)}
+.pc .src{font-weight:700;color:var(--acc)}
+.pc h3{font-size:18px;line-height:1.4;margin:4px 0 0;letter-spacing:-.01em}
+.pc p{margin:0;color:var(--mute);font-size:14px}
+.pc .go{margin-top:auto;font-size:13.5px;font-weight:600}
+.pc.big{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:12px}
+.pc.big img{width:100%;height:100%;min-height:240px;object-fit:cover;border-radius:14px}
+.pc.big .body{display:flex;flex-direction:column;gap:8px;padding:12px 12px 12px 0}
+.pc.big h3{font-size:24px}
+.press .pc.hide{display:none}
+.pmore{display:flex;justify-content:center;margin-top:24px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.contact h2{font-size:clamp(34px,4vw,52px);line-height:1.1;margin:14px 0 20px}
+.contact h2 span{display:block}
+.contact .lead2{color:var(--mute);margin:0 0 22px;max-width:460px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.pills a{font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none}
+.pills a:hover{background:#fff}
+.oldloc{font-size:14px;color:var(--mute);max-width:460px;margin:0 0 22px;padding-left:14px;border-left:2px solid var(--acc)}
+.bigdoor{margin-top:40px;display:flex;gap:24px;align-items:flex-end}
+.bigdoor .art{width:170px;height:auto;color:var(--ink);flex:none}
+.bigdoor p{margin:0;font-style:italic;color:var(--mute);font-size:15px}
+.fb{display:inline-flex;gap:8px;align-items:center;font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--line);padding-bottom:6px}
+.fb:hover{color:var(--acc)}
+.fcard{background:#FCFAF5;border-radius:24px;padding:32px;box-shadow:0 24px 60px rgba(29,54,46,.12)}
+.fcard h3{font-size:26px;line-height:1.2;margin:0 0 8px}
+.fcard h3 span{color:var(--acc)}
+.fcard>p{color:var(--mute);margin:0 0 20px;font-size:14.5px}
+.divi{display:flex;align-items:center;gap:12px;font-weight:600;font-size:14px;margin:6px 0 12px}
+.divi:after{content:"";flex:1;height:1px;background:var(--line)}
+.radios{display:flex;gap:8px;margin-bottom:14px}
+.radios label{display:flex;gap:6px;align-items:center;font-size:14px;padding:8px 14px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer}
+.radios label:has(input:checked){box-shadow:inset 0 0 0 1.5px var(--moss);background:rgba(29,54,46,.05)}
+.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin:4px 0 16px}
+.fbtns{display:flex;gap:10px}
+.fbtns .btn{flex:1;justify-content:center}
+.alt{display:flex;justify-content:center;align-items:center;min-height:44px;margin-top:8px;font-weight:600;font-size:14px;text-decoration:none;color:var(--acc)}
+
+/* footer */
+footer{padding:64px 0 0}
+.fgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
+.flogo{background:var(--paper);display:inline-block;padding:10px 16px;border-radius:12px}
+.flogo img{height:38px}
+.ftag{font-style:italic;font-size:21px;margin:18px 0 18px}
+footer h4{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 16px;font-weight:600}
+.toc{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.toc li{display:flex;gap:16px}
+.toc small{color:var(--dim);font-size:12.5px;width:20px;padding-top:3px}
+.toc a,.flinks a{text-decoration:none;font-weight:500;display:inline-flex;align-items:center;min-height:36px}
+.toc a:hover,.flinks a:hover{color:var(--gold)}
+.flinks{display:grid;gap:12px}
+.fnote{font-size:13px;color:var(--mute);margin-top:8px}
+.fbar{margin-top:56px;border-top:1px solid var(--line);padding:18px 0;display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--mute)}
+.fbar i{font-style:italic}
+
+/* drawer + dialogs (paper) */
+.scrim{position:fixed;inset:0;background:rgba(10,20,17,.55);opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--paper);z-index:61;transform:translateX(100%);transition:.3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid #e2d9c7}
+.dh h3{margin:0;font-size:20px}
+.x{border:0;background:var(--paper2);width:44px;height:44px;border-radius:10px;cursor:pointer;font-size:18px;color:var(--moss)}
+.items{flex:1;overflow:auto;padding:12px 24px}
+.it{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #ebe3d3}
+.it img{width:52px;height:74px;object-fit:cover;border-radius:6px}
+.it b{font-size:14.5px;display:block;line-height:1.35}
+.it small{color:#6b7d74}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{border:0;background:var(--paper2);width:40px;height:40px;border-radius:8px;cursor:pointer}
+.df{padding:20px 24px;border-top:1px solid #e2d9c7}
+.tot{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+.tot.big{font-size:19px;font-weight:700;margin:10px 0 16px}
+.df .btn{width:100%;justify-content:center}
+dialog{border:0;border-radius:28px;padding:0;max-width:min(720px,calc(100% - 24px));width:100%;background:var(--paper)}
+dialog::backdrop{background:rgba(10,20,17,.6)}
+.dl{padding:28px 32px 32px}
+.dlh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.dlh h3{margin:0;font-size:22px}
+.steps{display:flex;gap:8px;margin-bottom:22px}
+.steps span{flex:1;font-size:13px;font-weight:600;padding:8px 12px;border-radius:99px;background:var(--paper2);color:#6b7d74;text-align:center}
+.steps span.on{background:var(--moss);color:var(--paper)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.opt{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid #e0d6c3;border-radius:14px;padding:12px 14px;cursor:pointer;font-size:14px}
+.opt:has(input:checked){border-color:var(--moss)}
+.opt b{display:block}
+.summary{background:#fff;border-radius:16px;padding:16px 18px;margin-bottom:16px;font-size:14.5px}
+.summary div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.dlf{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+.done{text-align:center;padding:16px 0}
+.done .ic{width:64px;height:64px;border-radius:20px;background:var(--moss);color:var(--gold);display:grid;place-items:center;margin:0 auto 14px;font-size:30px}
+.done code{background:var(--paper2);padding:4px 10px;border-radius:8px;font-weight:700}
+.qv{display:grid;grid-template-columns:220px 1fr;gap:24px}
+.qv .cv{background:var(--paper2);border-radius:16px;padding:20px;display:grid;place-items:center}
+.qv img{border-radius:4px;box-shadow:0 10px 22px rgba(0,0,0,.18)}
+.about p{color:#4D6158;margin:0 0 12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--paper);color:var(--moss);font-weight:600;font-size:14.5px;padding:12px 20px;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+
+/* ===== B4 ===== */
+.hero.lt{padding:72px 0 64px}
+.hero.lt .hgrid{grid-template-columns:1.1fr 1fr;gap:56px}
+.hero.lt h1{font-size:clamp(40px,4.5vw,64px);line-height:1.06;margin:20px 0 22px;color:var(--ink)}
+.hero.lt h1 .l2{display:block;font-style:italic;font-weight:500;color:#2E6B5C}
+.hero.lt .lead{color:var(--mute)}
+.hero.lt .hl{position:relative}
+.hero.lt .hstair{position:absolute;right:8px;top:-36px;width:84px;color:#2E6B5C;opacity:.85;pointer-events:none}
+.hero.lt .cta{position:relative}
+.hero.lt .sub{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-weight:600;text-decoration:none;color:#2E6B5C;min-height:44px}
+.hero.lt .sub:hover{text-decoration:underline}
+.hframe{position:relative;padding-bottom:46px}
+.hframe .main{background:#fff;padding:10px;box-shadow:0 20px 50px rgba(29,54,46,.14)}
+.hframe .main img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.hframe .det{position:absolute;right:-18px;bottom:0;width:36%;background:#fff;padding:8px;transform:rotate(-2.5deg);box-shadow:0 18px 40px rgba(29,54,46,.22)}
+.hframe .det img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.hcap{font-size:13px;color:var(--mute);margin-top:12px;line-height:1.5}
+.hnote{display:flex;gap:12px;align-items:flex-start;margin-top:40px;padding:14px 16px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;color:var(--mute);max-width:520px}
+.hnote b{color:var(--ink)}
+.hnote i{flex:none;width:8px;height:8px;border-radius:50%;background:#C08A2E;margin-top:7px}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:24px}
+.intro h2{font-size:clamp(34px,4vw,52px);line-height:1.1;margin:14px 0 14px}
+.intro h2 span{color:var(--acc)}
+.intro .who{font-weight:700;font-size:19px;margin:0}
+.intro p{color:var(--mute);margin:0 0 14px}
+.pinbox .plabel{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+.tl .card p{margin:0 0 12px}
+.tl .facts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 14px}
+.tl .facts span{background:var(--card2);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--mute);line-height:1.35}
+.tl .facts b{display:block;font-size:17px;color:var(--ink)}
+.tl .card{opacity:.6}
+.tl li{min-height:58vh}
+/* phim & lời kể */
+.phim{margin:0;padding:0;border:0}
+.sec-inter{padding:88px 0}
+.sec-inter .inter{padding:0;margin:0;border:0}
+.si .num{color:var(--acc)}
+#cau-chuyen .si .num{background:#1D362E;color:#E7C176}
+.lore{display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:center;margin-top:56px;padding:14px;background:var(--card);border-radius:24px;border:0;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:.2s}
+.lore:hover{box-shadow:0 16px 40px rgba(29,54,46,.12);transform:translateY(-2px)}
+.lore .th{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#0f1f1a}
+.lore .th img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.lore .play{position:absolute;left:14px;bottom:14px;width:52px;height:52px;border-radius:50%;background:rgba(15,31,26,.6);border:1.5px solid rgba(255,255,255,.85);display:grid;place-items:center;color:#fff}
+.lore .lt{font-size:clamp(24px,2.6vw,32px);line-height:1.25;margin:10px 0 10px}
+.lore p{margin:0 0 14px;color:var(--mute)}
+.lore .go{font-weight:600;display:inline-flex;gap:8px;align-items:center;min-height:44px}
+@media (max-width:680px){.lore{grid-template-columns:1fr;gap:16px}}
+.media{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mc{background:var(--card);border-radius:20px;padding:12px;display:flex;flex-direction:column;text-decoration:none;color:inherit;text-align:left;border:0;cursor:pointer;font:inherit;transition:.2s}
+.mc:hover{background:var(--card2);transform:translateY(-2px)}
+.mc .th{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#0f1f1a}
+.mc .th img{width:100%;height:100%;object-fit:cover}
+.mc .th.port img{object-position:50% 22%}
+.mc .play{position:absolute;left:14px;bottom:14px;width:48px;height:48px;border-radius:50%;background:rgba(15,31,26,.6);border:1.5px solid rgba(255,255,255,.85);display:grid;place-items:center;color:#fff}
+.mc .dur{position:absolute;right:10px;bottom:10px;font-size:12px;font-weight:600;background:rgba(15,31,26,.72);color:#fff;padding:2px 8px;border-radius:6px}
+.mc .bd{padding:16px 8px 8px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mark{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px}
+.mark img{height:24px;width:auto;border-radius:3px;background:#fff;padding:1px}
+.mark .nm{font-weight:700;color:var(--ink)}
+.mark .fmt{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--acc)}
+.mc h3{font-size:19px;line-height:1.35;margin:4px 0 0}
+.mc .mt{font-size:13.5px;color:var(--dim)}
+.mc .go{margin-top:auto;padding-top:10px;font-weight:600;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.mc.txt{min-height:200px}
+.mc.hide{display:none}
+dialog.vd{max-width:min(880px,calc(100% - 24px))}
+.vd .vbox{background:#152A23;border-radius:14px;display:grid;place-items:center;padding:0}
+.vd video{display:block;max-height:68vh;max-width:100%;background:#000}
+.vd .vdesc{margin:16px 0 4px;color:#1D362E}
+.vd .vcap{font-size:13px;color:#53655C;margin:0}
+.vd .dlh small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;color:#76500F;text-transform:uppercase}
+/* article (bài post) */
+#article{display:none}
+body.reading main{display:none}
+body.reading #article{display:block}
+.art-wrap{max-width:760px;margin:0 auto;padding:48px 24px 96px}
+.crumb{font-size:13.5px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.crumb a{text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.art-wrap h1{font-size:clamp(32px,4.4vw,52px);line-height:1.12;margin:10px 0 14px}
+.art-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:28px}
+.art-hero{border-radius:22px;overflow:hidden;margin:0 -60px 10px}
+.art-hero img{width:100%;max-height:520px;object-fit:cover}
+.art-hero.num{display:grid;place-items:center;height:260px;background:#1D362E;color:#E7C176;font-size:96px;font-weight:700;letter-spacing:-.03em}
+.art-body{font-size:18px;line-height:1.8}
+.art-body p{margin:0 0 20px}
+.art-src{margin:32px 0;padding:18px 20px;border-left:3px solid var(--acc);background:var(--card);border-radius:0 14px 14px 0;font-size:15px;color:var(--mute)}
+.art-src a{font-weight:600}
+.art-rel h2{font-size:22px;margin:56px 0 16px}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rel a{text-decoration:none;background:var(--card);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.rel img,.rel .n{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px}
+.rel .n{display:grid;place-items:center;background:#1D362E;color:#E7C176;font-weight:700;font-size:32px}
+.rel b{font-size:15px;line-height:1.35;padding:0 4px 6px}
+.wpnote{font-size:12.5px;color:var(--dim);margin-top:40px}
+/* tủ sách: thẻ đơn giản kiểu WooCommerce */
+.book{padding:14px;border-radius:18px}
+.book .cv{background:none;padding:0;aspect-ratio:2/3;border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(29,54,46,.08)}
+.book .cv img{width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0;box-shadow:none}
+.book .cv .ph{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+.tag{top:8px;left:8px;font-size:11px;padding:2px 8px;background:rgba(255,255,255,.92)}
+@media (max-width:1020px){
+ .hero.lt .hgrid,.intro{grid-template-columns:1fr;gap:28px}
+ .media{grid-template-columns:1fr 1fr}
+ .tl li{min-height:0}
+ .tl .card{opacity:1}
+ .art-hero{margin:0 0 10px}
+}
+@media (max-width:680px){
+ .hero.lt{padding:36px 0 40px}
+ .hero.lt .hstair{display:none}
+ .hframe .det{right:-6px;width:42%}
+ .media,.rel{grid-template-columns:1fr}
+ .phim{margin-top:56px;padding-top:56px}
+ .art-wrap{padding:28px 16px 64px}
+ .art-body{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.tl .card{opacity:1!important}}
+
+@media (max-width:1020px){
+ .links{display:none}.menubtn{display:block}.cartbtn{margin-left:auto}
+ .hgrid,.feat,.heir,.contact,.almhead{grid-template-columns:1fr}
+ .notice{right:12px}
+ .idx{grid-template-columns:1fr 1fr}.idx a:nth-child(3){border-left:0;padding-left:0}
+ .inter{grid-template-columns:200px 1fr;gap:32px}
+ .memo{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .press{grid-template-columns:1fr 1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .stat:nth-child(3){border-left:0;padding-left:0}
+ /* timeline unpinned */
+ .pin{grid-template-columns:1fr;gap:0}
+ .pinbox{position:static;height:auto;min-height:0}
+ .stage,.prog{display:none}
+ .tl{padding:20px 0 0}
+ .tl li{min-height:0;margin-bottom:14px}
+ .tl .card{opacity:1;transform:none}
+ .tl .thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:16px}
+}
+@media (max-width:680px){
+ .wrap{padding:0 16px}
+ .hero{padding:32px 0 32px}
+ .cartbtn .lbl{display:none}
+ .brand img{height:32px}
+ .notice{position:static;margin-top:12px;max-width:none}
+ .press,.fgrid,.hfacts{grid-template-columns:1fr}
+ .idx{grid-template-columns:1fr;margin-top:40px}.idx a{border-left:0;padding:14px 0;border-top:1px solid var(--line)}.idx a:first-child{border-top:0}
+ .inter{grid-template-columns:1fr;gap:16px;padding-bottom:56px;margin-bottom:56px}.inter .art{max-width:150px}
+ .memo .side,.memo form{padding:22px}
+ .heir img{aspect-ratio:4/3}
+ .bigdoor .art{width:110px}
+ .chip,.more,.fb{min-height:44px;display:inline-flex;align-items:center}
+ .chip{padding:0 12px}
+ .pc.big{grid-column:auto;grid-template-columns:1fr}
+ .pc.big .body{padding:4px 10px 10px}
+ .shead{flex-direction:column;align-items:flex-start}
+ section.sec{padding:64px 0}
+ .tl .card{padding:22px}
+ .tl h3{font-size:21px}
+ .stat strong{font-size:40px}
+ .si{grid-template-columns:84px 1fr}.si img{width:84px;height:84px}
+ .bento{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+ .almgrid{grid-template-columns:1fr 1fr;grid-template-rows:200px 140px 140px}
+ .almgrid figure:first-child{grid-column:1/-1;grid-row:auto}
+ .grid{grid-template-columns:1fr 1fr;gap:12px}
+ .ask{grid-column:1/-1}
+ .book{padding:8px;border-radius:18px}
+ .book .bt{flex-direction:column;align-items:stretch}
+ .search{flex:1 1 100%}
+ .row2,.opts,.qv{grid-template-columns:1fr}
+ .fcard{padding:22px}
+ .fbtns{flex-direction:column}
+ .dl{padding:22px 18px}
+ .fbar{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="demo">Bản demo thiết kế · Nội dung đang được bổ sung, chưa phải website chính thức của Nhà sách Mão</div>
+
+<header class="top t-dark">
+ <div class="wrap nav">
+  <a href="#top" class="brand" aria-label="Nhà sách Mão, since 1974"><img src="img/logo-cream.png" alt="Nhà sách Mão since 1974"></a>
+  <nav class="links" aria-label="Điều hướng">
+   <a href="#chuyen">Chuyện nhà sách</a><a href="#ky-uc">Ký ức bạn đọc</a><a href="#phim">Phim &amp; lời kể</a><a href="#almanach">Almanach House</a><a href="#tu-sach">Tủ sách</a><a href="#lien-he">Liên hệ</a>
+  </nav>
+  <button class="cartbtn" id="openCart" aria-label="Mở giỏ sách"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg><span class="lbl">Giỏ sách</span><b id="cc">0</b></button>
+  <button class="menubtn" id="menuBtn" aria-label="Mở menu"><span></span><span></span><span></span></button>
+ </div>
+</header>
+<div class="mob t-dark" id="mob"><a href="#chuyen">Chuyện nhà sách</a><a href="#ky-uc">Ký ức bạn đọc</a><a href="#phim">Phim &amp; lời kể</a><a href="#almanach">Almanach House</a><a href="#tu-sach">Tủ sách</a><a href="#lien-he">Liên hệ</a></div>
+
+<main id="top">
+ <!-- HERO -->
+ <div class="hero t-dark bg-moss">
+  <div class="wrap">
+   <div class="hgrid">
+    <div>
+     <span class="eyebrow">Nhà sách Mão · Đinh Lễ, Hà Nội</span>
+     <h1>Một tình yêu sách,<br><em>qua nhiều thế hệ.</em></h1>
+     <p class="lead">Có người nhớ chiếc cầu thang xoắn, có người nhớ một cuốn sách tìm được trên gác nhỏ. Mỗi người giữ một phần ký ức về Mão.</p>
+     <div class="cta"><a class="btn pri" href="#chuyen">Khám phá câu chuyện Mão <span aria-hidden="true">→</span></a><a class="btn ghost" href="#ky-uc">Ký ức bạn đọc <span aria-hidden="true">›</span></a></div>
+    </div>
+    <div class="hphoto">
+     <img src="img/hero.jpg" alt="Không gian gác sách với giá sách cao kín tường" fetchpriority="high">
+     <div class="notice"><b>Mão đang sang chương mới</b><p>Căn gác 5 Đinh Lễ là địa điểm cũ. Địa điểm mới sẽ được cập nhật trên fanpage của nhà sách.</p><small>Theo thông tin từ nhà sách</small></div>
+    </div>
+   </div>
+   <nav class="idx" aria-label="Các chương">
+    <a href="#chuyen"><small>Chương I</small><b>Hành trình gây dựng <span>→</span></b></a>
+    <a href="#ky-uc"><small>Chương II</small><b>Mão và cộng đồng <span>→</span></b></a>
+    <a href="#tiep-noi"><small>Chương III</small><b>Một chương tiếp nối <span>→</span></b></a>
+    <a href="#tu-sach"><small>Tủ sách Mão</small><b>Chọn sách, đặt giao tận nơi <span>→</span></b><span class="covers" id="stripCovers"></span></a>
+   </nav>
+  </div>
+ </div>
+
+<!-- CHƯƠNG I -->
+ <section class="sec t-light bg-cream" id="chuyen">
+  <div class="wrap">
+   <div class="intro">
+    <div>
+     <span class="eyebrow">01 / Những người gây dựng</span>
+     <h2>Khởi đầu từ<br><span>một bàn sách nhỏ.</span></h2>
+     <p class="who">Bà Phạm Thị Mão &amp; Ông Lê Luy</p>
+    </div>
+    <div>
+     <p>Từ quầy sách trên vỉa hè, hai ông bà dành dụm để mua một gian nhỏ trên gác hai. Rồi ông bà cùng làm sách, in ấn và phát hành, trong đó có cuốn <i>Almanach – Những nền văn minh thế giới</i>.</p>
+     <p>Có những sinh viên từng được bà cho đọc sách khi chưa đủ tiền mua. Trong lời kể được giữ lại, làm sách còn là cung cấp kiến thức và trò chuyện với người đọc. Một chỗ ngồi, một cuốn sách — những điều giản dị ấy được nhiều người mang theo suốt những năm tháng sau này.</p>
+    </div>
+   </div>
+   <div class="pin">
+    <div class="pinbox">
+     <div class="plabel">Hành trình qua 7 mốc</div>
+     <div class="stage" id="stage"></div>
+     <div class="prog" id="prog"></div>
+    </div>
+    <ol class="tl" id="timeline"></ol>
+   </div>
+   <button type="button" class="lore" data-video="0" aria-label="Xem thước phim Những ngày làm sách, 2 phút 24 giây">
+    <div class="th"><img src="img/v1poster.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+    <div>
+     <span class="eyebrow">Nghe lại lời kể</span>
+     <h3 class="lt">Những ngày làm sách</h3>
+     <p>Ông Lê Luy kể về những ngày làm sách trên căn gác Đinh Lễ, trong thước phim ngắn được gia đình chia sẻ cho dự án.</p>
+     <span class="go">Xem thước phim · 2:24 ▸</span>
+    </div>
+   </button>
+   <div class="next"><a href="#ky-uc">Đọc tiếp · Mão và bạn đọc →</a></div>
+  </div>
+ </section>
+
+ <!-- CHƯƠNG II · câu chuyện -->
+ <section class="sec sec-inter t-dark bg-moss" id="ky-uc">
+  <div class="wrap">
+   <div class="inter">
+    <svg class="art art-stair" viewBox="0 0 280 385" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g opacity="0.6"><path d="M140 326L238.9867243619654 321.6292747225086L239.46791347957546 316.55737994805725Z" fill="var(--sbg,#F7F2E8)" /><path d="M238.9867243619654 321.6292747225086v4L239.46791347957546 320.55737994805725v-4" /><path d="M238.9867243619654 321.6292747225086V255.62927472250863" stroke-width="1.35" /></g><g opacity="1"><path d="M140 309L237.06659926938786 315.0798242684105L220.13474136858758 309.13103270895374Z" fill="var(--sbg,#F7F2E8)" /><path d="M237.06659926938786 315.0798242684105v4L220.13474136858758 313.13103270895374v-4" /><path d="M237.06659926938786 315.0798242684105V249.0798242684105" stroke-width="1.35" /></g><g opacity="1"><path d="M140 292L213.20843708483142 307.1562717924321L182.69030398476102 298.6781760991693Z" fill="var(--sbg,#F7F2E8)" /><path d="M213.20843708483142 307.1562717924321v4L182.69030398476102 302.6781760991693v-4" /><path d="M213.20843708483142 307.1562717924321V241.1562717924321" stroke-width="1.35" /></g><g opacity="1"><path d="M140 275L172.8044247283164 295.80724798788987L135.59742440418697 283.7190892299312Z" fill="var(--sbg,#F7F2E8)" /><path d="M172.8044247283164 295.80724798788987v4L135.59742440418697 287.7190892299312v-4" /><path d="M172.8044247283164 295.80724798788987V229.80724798788987" stroke-width="1.35" /></g><g opacity="1"><path d="M140 258L124.98627927259227 279.75557485210345L89.49957161396273 263.79250500935433Z" fill="var(--sbg,#F7F2E8)" /><path d="M124.98627927259227 279.75557485210345v4L89.49957161396273 267.79250500935433v-4" /><path d="M124.98627927259227 279.75557485210345V213.75557485210345" stroke-width="1.35" /></g><g opacity="1"><path d="M140 241L80.5613871572101 258.78692088403096L54.81532844262519 239.5598611891171Z" fill="var(--sbg,#F7F2E8)" /><path d="M80.5613871572101 258.78692088403096v4L54.81532844262519 243.5598611891171v-4" /><path d="M80.5613871572101 258.78692088403096V192.78692088403096" stroke-width="1.35" /></g><g opacity="1"><path d="M140 224L49.570225110211325 233.79824217992117L39.38368604601257 212.65580871605127Z" fill="var(--sbg,#F7F2E8)" /><path d="M49.570225110211325 233.79824217992117v4L39.38368604601257 216.65580871605127v-4" /><path d="M49.570225110211325 233.79824217992117V167.79824217992117" stroke-width="1.35" /></g><g opacity="0.6"><path d="M140 207L39.01711045215757 206.5950612474728L46.69235230546822 185.31876401919044Z" fill="var(--sbg,#F7F2E8)" /><path d="M39.01711045215757 206.5950612474728v4L46.69235230546822 189.31876401919044v-4" /><path d="M39.01711045215757 206.5950612474728V140.5950612474728" stroke-width="1.35" /></g><g opacity="0.6"><path d="M140 190L51.28715425675371 179.48340058502248L75.08949443093165 159.88500416694012Z" fill="var(--sbg,#F7F2E8)" /><path d="M51.28715425675371 179.48340058502248v4L75.08949443093165 163.88500416694012v-4" /><path d="M51.28715425675371 179.48340058502248V113.48340058502248" stroke-width="1.35" /></g><g opacity="0.6"><path d="M140 173L83.60720202871988 154.74859818054983L118.15706994493168 138.26064452602935Z" fill="var(--sbg,#F7F2E8)" /><path d="M83.60720202871988 154.74859818054983v4L118.15706994493168 142.26064452602935v-4" /><path d="M83.60720202871988 154.74859818054983V88.74859818054983" stroke-width="1.35" /></g><g opacity="0.6"><path d="M140 156L128.67259477955946 134.13879792006378L166.161369454131 121.49083733309311Z" fill="var(--sbg,#F7F2E8)" /><path d="M128.67259477955946 134.13879792006378v4L166.161369454131 125.49083733309311v-4" /><path d="M128.67259477955946 134.13879792006378V68.13879792006378" stroke-width="1.35" /></g><g opacity="0.6"><path d="M140 139L176.29809613369147 118.46985131793944L208.25293381260292 109.5235566762556Z" fill="var(--sbg,#F7F2E8)" /><path d="M176.29809613369147 118.46985131793944v4L208.25293381260292 113.5235566762556v-4" /><path d="M176.29809613369147 118.46985131793944V52.469851317939444" stroke-width="1.35" /></g><g opacity="0.6"><path d="M140 122L215.719859174718 107.44092679015317L234.9186420590076 101.22135687950826Z" fill="var(--sbg,#F7F2E8)" /><path d="M215.719859174718 107.44092679015317v4L234.9186420590076 105.22135687950826v-4" /><path d="M215.719859174718 107.44092679015317V41.44092679015317" stroke-width="1.35" /></g><g opacity="0.6"><path d="M140 105L238.02816514938309 99.7025006470485L240.131773354285 94.61844677561331Z" fill="var(--sbg,#F7F2E8)" /><path d="M238.02816514938309 99.7025006470485v4L240.131773354285 98.61844677561331v-4" /><path d="M238.02816514938309 99.7025006470485V33.702500647048495" stroke-width="1.35" /></g><path d="M136 31h8v315h-8z" fill="var(--sbg,#F7F2E8)" /><ellipse cx="140" cy="30" rx="7" ry="3" /><circle cx="140" cy="19" r="9" fill="var(--sbg,#F7F2E8)" /><path d="M135 15q4-6 9-1" opacity=".4" /><path d="M238.99 255.63 L240.25 254.56 L240.90 253.51 L240.94 252.46 L240.37 251.41 L239.18 250.34 L237.39 249.25 L235.01 248.12 L232.06 246.95 L228.54 245.72 L224.48 244.43 L219.91 243.07 L214.86 241.62 L209.35 240.08 L203.41 238.45 L197.10 236.71 L190.43 234.86 L183.46 232.90 L176.22 230.81 L168.76 228.60 L161.13 226.26 L153.37 223.79 L145.53 221.19 L137.66 218.46 L129.80 215.59 L122.00 212.59 L114.31 209.45 L106.77 206.19 L99.44 202.80 L92.36 199.29 L85.56 195.66 L79.10 191.91 L73.01 188.06 L67.32 184.11 L62.08 180.07 L57.31 175.94 L53.04 171.74 L49.30 167.47 L46.11 163.14 L43.50 158.76 L41.47 154.34 L40.04 149.89 L39.22 145.42 L39.01 140.94 L39.41 136.46 L40.43 132.00 L42.05 127.56 L44.27 123.15 L47.07 118.78 L50.43 114.47 L54.34 110.22 L58.77 106.04 L63.70 101.94 L69.08 97.92 L74.90 94.00 L81.12 90.19 L87.69 86.48 L94.58 82.89 L101.75 79.41 L109.15 76.06 L116.74 72.84 L124.47 69.75 L132.29 66.79 L140.16 63.96 L148.03 61.27 L155.85 58.71 L163.58 56.28 L171.16 53.99 L178.55 51.82 L185.71 49.77 L192.59 47.84 L199.14 46.03 L205.34 44.32 L211.15 42.72 L216.52 41.21 L221.42 39.79 L225.83 38.45 L229.72 37.18 L233.06 35.97 L235.84 34.82 L238.03 33.70" stroke-width="2.8" /><path d="M238.99 255.63 L240.25 254.56 L240.90 253.51 L240.94 252.46 L240.37 251.41 L239.18 250.34 L237.39 249.25 L235.01 248.12 L232.06 246.95 L228.54 245.72 L224.48 244.43 L219.91 243.07 L214.86 241.62 L209.35 240.08 L203.41 238.45 L197.10 236.71 L190.43 234.86 L183.46 232.90 L176.22 230.81 L168.76 228.60 L161.13 226.26 L153.37 223.79 L145.53 221.19 L137.66 218.46 L129.80 215.59 L122.00 212.59 L114.31 209.45 L106.77 206.19 L99.44 202.80 L92.36 199.29 L85.56 195.66 L79.10 191.91 L73.01 188.06 L67.32 184.11 L62.08 180.07 L57.31 175.94 L53.04 171.74 L49.30 167.47 L46.11 163.14 L43.50 158.76 L41.47 154.34 L40.04 149.89 L39.22 145.42 L39.01 140.94 L39.41 136.46 L40.43 132.00 L42.05 127.56 L44.27 123.15 L47.07 118.78 L50.43 114.47 L54.34 110.22 L58.77 106.04 L63.70 101.94 L69.08 97.92 L74.90 94.00 L81.12 90.19 L87.69 86.48 L94.58 82.89 L101.75 79.41 L109.15 76.06 L116.74 72.84 L124.47 69.75 L132.29 66.79 L140.16 63.96 L148.03 61.27 L155.85 58.71 L163.58 56.28 L171.16 53.99 L178.55 51.82 L185.71 49.77 L192.59 47.84 L199.14 46.03 L205.34 44.32 L211.15 42.72 L216.52 41.21 L221.42 39.79 L225.83 38.45 L229.72 37.18 L233.06 35.97 L235.84 34.82 L238.03 33.70" transform="translate(0 4)" opacity=".45" stroke-width=".8" /><path d="M45 354q94 34 195-4M45 358q94 34 195-4" opacity=".65" /><g opacity=".65"><path d="M54 340l7 1v21l-7-1zM56 346h3" /></g><g opacity=".65"><path d="M65 342l7 1v21l-7-1zM67 348h3" /></g><g opacity=".65"><path d="M77 344l7 1v21l-7-1zM79 350h3" /></g><g opacity=".65"><path d="M91 340l7 1v21l-7-1zM93 346h3" /></g><g opacity=".65"><path d="M103 342l7 1v21l-7-1zM105 348h3" /></g><g opacity=".65"><path d="M116 344l7 1v21l-7-1zM118 350h3" /></g><g opacity=".65"><path d="M151 340l7 1v21l-7-1zM153 346h3" /></g><g opacity=".65"><path d="M163 342l7 1v21l-7-1zM165 348h3" /></g><g opacity=".65"><path d="M178 344l7 1v21l-7-1zM180 350h3" /></g><g opacity=".65"><path d="M192 340l7 1v21l-7-1zM194 346h3" /></g><g opacity=".65"><path d="M207 342l7 1v21l-7-1zM209 348h3" /></g><g opacity=".65"><path d="M220 344l7 1v21l-7-1zM222 350h3" /></g></svg>
+    <div><span class="eyebrow">02 · Mão và cộng đồng</span><q>Một vòng cầu thang, bao lượt người tìm sách.</q><p>Gác sách nhỏ trên phố Đinh Lễ đã đón nhiều thế hệ bạn đọc. Có người đến tìm một cuốn sách, rồi quay lại vì những kỷ niệm ở đó.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- Câu chuyện -->
+ <section class="sec t-light bg-cream" id="cau-chuyen">
+  <div class="wrap">
+   <div class="shead">
+    <div><span class="eyebrow">02 / Câu chuyện</span><h2>Những câu chuyện gắn với Mão</h2></div>
+    <p>Những câu chuyện của bạn đọc với Mão, được báo chí ghi lại hoặc được chia sẻ cùng nhà sách.</p>
+   </div>
+   <div class="feat">
+    <article class="fbig" id="featStory"></article>
+    <div class="slist" id="storyList"></div>
+   </div>
+   <div class="next"><a href="#viet-ky-uc">Bạn cũng có một kỷ niệm? Viết lên bức tường →</a></div>
+  </div>
+ </section>
+
+ <!-- Phim & lời kể -->
+ <section class="sec t-dark bg-deep" id="phim">
+  <div class="wrap">
+   <div class="phim">
+    <div class="shead">
+     <div><span class="eyebrow">02 / Tư liệu</span><h2>Phim &amp; lời kể</h2></div>
+     <p>Những thước phim, chương trình và bài báo đã ghi lại câu chuyện Mão.</p>
+    </div>
+    <div class="media" id="media"></div>
+    <div class="pmore"><button class="btn ghost" id="mediaMore" aria-expanded="false">Xem thêm bài báo</button></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- Góc nhỏ ký ức -->
+ <section class="sec t-light bg-sage" id="goc-nho">
+  <div class="wrap">
+   <div class="shead">
+    <div><span class="eyebrow">Check-in · Góc nhỏ ký ức</span><h2>Mão trong ký ức bạn đọc</h2></div>
+    <p>Có người lần đầu bước lên cầu thang cùng bạn bè. Có người đến từ thời sinh viên, nhiều năm sau quay lại. Để lại một mảnh ký ức của bạn.</p>
+   </div>
+   <div class="bento">
+    <figure class="w2 h2"><img src="img/r1.jpg" alt="Bạn đọc ngồi đọc sách bên giá sách" loading="lazy"><figcaption>Tư liệu được chia sẻ</figcaption></figure>
+    <figure class="h2"><img src="img/n-photo.jpg" alt="Một tấm ảnh in chụp bạn đọc trong nhà sách, được cầm trên tay" loading="lazy"><figcaption>Một tấm ảnh kỷ niệm được giữ lại</figcaption></figure>
+    <figure class="h2"><img src="img/n-shelf.jpg" alt="Hai bạn đọc cùng chọn sách ở kệ sách Nga, Nhật, Trung" loading="lazy"><figcaption>Tư liệu được chia sẻ</figcaption></figure>
+    <figure class="w2"><img src="img/n-armchair.jpg" alt="Bạn đọc ngồi đọc sách trên ghế bành giữa các giá sách" loading="lazy"><figcaption>Tư liệu được chia sẻ</figcaption></figure>
+    <figure><img src="img/n-bench.jpg" alt="Hai người lớn tuổi ngồi trên ghế gỗ xanh" loading="lazy" style="object-position:50% 30%"><figcaption>Tư liệu được chia sẻ</figcaption></figure>
+    <figure><img src="img/n-visit.jpg" alt="Hai bạn đọc chụp ảnh giữa các kệ sách" loading="lazy" style="object-position:50% 25%"><figcaption>Tư liệu được chia sẻ</figcaption></figure>
+   </div>
+   <div class="memo" id="viet-ky-uc">
+    <div class="side">
+     <img src="img/notes.jpg" alt="Bảng ký ức dán kín giấy nhắn nhiều màu" loading="lazy">
+     <h3>Bức tường ký ức</h3>
+     <p>Mỗi lời nhắn là một mảnh nhỏ của câu chuyện Mão.</p>
+     <div class="mems" id="mems"></div>
+    </div>
+    <form id="memForm" novalidate>
+     <h3>Viết một mảnh ký ức</h3>
+     <p style="color:var(--mute);margin:6px 0 18px;font-size:14.5px">Bạn đến Mão lần đầu khi nào, và nhớ gì nhất?</p>
+     <div class="row2">
+      <div class="field"><label for="mName">Tên hoặc biệt danh</label><input id="mName" maxlength="40" placeholder="Không bắt buộc"></div>
+      <div class="field"><label for="mYear">Lần đầu đến Mão</label><input id="mYear" maxlength="20" placeholder="Ví dụ: 2008"></div>
+     </div>
+     <div class="field"><label for="mText">Ký ức của bạn</label><textarea id="mText" maxlength="400" placeholder="Một cuốn sách, một buổi chiều, một người bạn…"></textarea><span class="err">Bạn viết ít nhất 10 ký tự nhé.</span></div>
+     <button class="btn pri" type="submit">Gửi lên bức tường</button>
+     <p class="hint">Bản demo: lời nhắn chỉ lưu trên trình duyệt của bạn.</p>
+    </form>
+   </div>
+  </div>
+ </section>
+
+ <!-- CHƯƠNG III -->
+ <section class="sec t-light bg-cream" id="tiep-noi">
+  <div class="wrap">
+   <span class="eyebrow">03 · Một chương tiếp nối</span>
+   <figure class="lore-quote">
+    <img src="img/n-chalk.jpg" alt="Tấm bảng đen trong nhà sách ghi câu thơ của Lê Quý Đôn và câu nói của Henry David Thoreau" loading="lazy">
+    <blockquote>
+     <p class="vq">Dẫu có bạc vàng trăm vạn lạng,<br>chẳng bằng kinh sử một vài pho.</p>
+     <p class="by">Câu thơ của Lê Quý Đôn trên tấm bảng ở nhà sách, được ghi là câu nói yêu thích của mẹ. Ảnh: Tư liệu nhà sách</p>
+    </blockquote>
+   </figure>
+   <div class="heir">
+    <img src="img/ngocanh.jpg" alt="Chị Lê Ngọc Anh giữa các giá sách" loading="lazy">
+    <div>
+     <h2 style="font-size:clamp(32px,3.8vw,48px);line-height:1.12;margin:0 0 8px">Người tiếp nối</h2>
+     <p style="color:var(--acc);font-weight:600;margin:0 0 14px">Chị Lê Ngọc Anh, con gái ông Lê Luy và bà Phạm Thị Mão</p>
+     <p style="color:var(--mute);margin:0">Từ năm 2017, chị Ngọc Anh tiếp nối gác sách của gia đình, với mong muốn giữ gìn và phát triển nơi này thành chỗ lui tới của nhiều thế hệ bạn đọc. Căn phòng đầu tiên và kho sách cũ của gia đình được chị làm mới thành hai căn Almanach House, mở cửa cuối năm 2024.</p>
+     <div class="hfacts">
+      <div class="fact"><b>2017</b><span>Tiếp quản nhà sách</span></div>
+      <div class="fact"><b>12/2024</b><span>Almanach House mở cửa</span></div>
+      <div class="fact"><b>02 căn</b><span>Mỗi căn khoảng 40 m²</span></div>
+     </div>
+     <a class="chip" href="#" data-src="8">VnExpress · 19/01/2025</a>
+     <div class="cap">Ảnh: Tư liệu nhà sách</div>
+    </div>
+   </div>
+   <div class="alm" id="almanach">
+    <div class="almhead">
+     <div><span class="eyebrow">Almanach House</span><h3>Từ kho sách cũ thành nơi ở giữa những giá sách</h3></div>
+     <p>House 1 từng là kho sách. House 2 chính là căn phòng nơi nhà sách mở cửa đầu tiên. Tên gọi lấy theo cuốn Almanach, cuốn sách đã giúp nhà sách mở rộng.</p>
+    </div>
+    <div class="almgrid">
+     <figure><img src="img/a1.jpg" alt="Gác lửng và cầu thang trong Almanach House" loading="lazy"><figcaption>Tư liệu Almanach</figcaption></figure>
+     <figure><img src="img/a5.jpg" alt="Góc ngồi trên thảm đỏ trước giá sách" loading="lazy"><figcaption>Tư liệu Almanach</figcaption></figure>
+     <figure><img src="img/a3.jpg" alt="Phòng ngủ trên gác với giá sách" loading="lazy"><figcaption>Tư liệu Almanach</figcaption></figure>
+     <figure><img src="img/a4.jpg" alt="Giường bên cầu thang và giá sách" loading="lazy"><figcaption>Tư liệu Almanach</figcaption></figure>
+     <figure><img src="img/a6.jpg" alt="Tường xanh ngọc với khung tranh" loading="lazy"><figcaption>Tư liệu Almanach</figcaption></figure>
+    </div>
+    <p class="cap">Thông tin: <a class="chip" href="#" data-src="8">VnExpress</a><a class="chip" href="#" data-src="12">Lao Động</a></p>
+   </div>
+   <div class="next"><a href="#tu-sach">Tiếp tục cùng Mão qua những trang sách · Tủ sách →</a></div>
+  </div>
+ </section>
+
+ <!-- TỦ SÁCH -->
+ <section class="sec t-light bg-sage" id="tu-sach">
+  <div class="wrap">
+   <div class="shead">
+    <div><span class="eyebrow">04 · Chọn sách</span><h2>Tủ sách Mão</h2></div>
+    <p>Sách mới và sách cũ đã được chọn lọc, đặt online và giao tận nơi. Không thấy cuốn bạn cần? Nhờ Mão tìm giúp.</p>
+   </div>
+   <div class="tools">
+    <div class="filters" id="filters"></div>
+    <label class="search"><span class="sr">Tìm sách</span>
+     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D362E" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+     <input id="q" type="search" placeholder="Tìm tên sách, tác giả… (gõ không dấu cũng được)">
+    </label>
+   </div>
+   <div class="grid" id="grid"></div>
+   <p class="shopnote">Bản demo: giá, tình trạng sách và đơn hàng đều là mô phỏng, chưa có giao dịch thật.</p>
+  </div>
+ </section>
+
+ <!-- MÃO HÔM NAY -->
+ <section class="sec t-light bg-cream" id="lien-he">
+  <div class="wrap contact">
+   <div>
+    <span class="eyebrow">06 · Mão hôm nay</span>
+    <h2>Theo dõi Mão. <span>Tiếp những trang sách.</span></h2>
+    <p class="lead2">Bạn có thể hỏi sách, đặt sách hoặc gửi lại một bức ảnh, một kỷ niệm về Mão. Mỗi lời nhắn là một cách nối tiếp câu chuyện nhà sách.</p>
+    <div class="pills"><a href="#tim-sach">Hỏi và đặt sách</a><a href="#viet-ky-uc">Chia sẻ ký ức</a><a href="https://www.facebook.com/nhasachmaodinhle/" target="_blank" rel="noopener">Gửi ảnh và tư liệu</a></div>
+    <p class="oldloc">Số 5 Đinh Lễ là địa điểm cũ, được nhắc đến trên trang như một phần lịch sử nhà sách. Địa điểm mới sẽ được cập nhật trên fanpage.</p>
+    <a class="fb" href="https://www.facebook.com/nhasachmaodinhle/" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.5-1 1-1h2V2h-3c-3 0-4 2-4 4.3V8H7.5v3.6H10V22h4V11.6h2.8L17 8z"/></svg>Theo dõi Nhà sách Mão trên Facebook</a>
+    <div class="bigdoor"><svg class="art art-arch" viewBox="0 0 160 240" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 236V58a66 50 0 0 1 132 0v178" /><path d="M22 236V62a58 44 0 0 1 116 0v174" /><path d="M22 70h116" /><path d="M80 70L31.5 49.0" /><path d="M80 70L52.0 33.6" /><path d="M80 70L80.0 28.0" /><path d="M80 70L108.0 33.6" /><path d="M80 70L128.5 49.0" /><path d="M80 70v166" /><rect x="30" y="82" width="42" height="64" /><rect x="88" y="82" width="42" height="64" /><rect x="35" y="87" width="32" height="54" /><rect x="93" y="87" width="32" height="54" /><rect x="30" y="160" width="42" height="64" /><rect x="88" y="160" width="42" height="64" /><path d="M73 150v10M87 150v10" stroke-width="2" /><path d="M4 236h152" /></svg><p>Một cánh cửa khép lại,<br>một chương mới mở ra.</p></div>
+   </div>
+   <div class="fcard" id="tim-sach">
+    <h3>Bạn đang tìm <span>cuốn sách nào?</span></h3>
+    <p>Ghi lại tên sách và một cách liên hệ. Đôi khi chỉ vài chi tiết cũng đủ mở đầu một cuộc tìm kiếm.</p>
+    <form id="askForm" novalidate>
+     <div class="field"><label for="aBook">Tên sách hoặc điều bạn nhớ *</label><input id="aBook" placeholder="Một tựa sách, một tác giả, một kỷ niệm…"><span class="err">Bạn mô tả cuốn sách giúp Mão nhé.</span></div>
+     <div class="field"><label for="aMsg">Nhắn thêm với Mão (không bắt buộc)</label><textarea id="aMsg" placeholder="Tác giả, ấn bản hoặc chi tiết bạn còn nhớ…"></textarea></div>
+     <div class="divi">Để Mão liên hệ lại</div>
+     <div class="radios" role="radiogroup" aria-label="Kênh liên hệ">
+      <label><input type="radio" name="ch" value="zalo" checked>Zalo</label><label><input type="radio" name="ch" value="phone">Điện thoại</label><label><input type="radio" name="ch" value="email">Email</label>
+     </div>
+     <div class="row2">
+      <div class="field"><label for="aName">Tên bạn (tùy chọn)</label><input id="aName" placeholder="Tên hoặc cách xưng hô"></div>
+      <div class="field"><label for="aContact" id="aContactLbl">Số điện thoại dùng Zalo</label><input id="aContact" inputmode="tel" placeholder="Số điện thoại của bạn"><span class="err" id="aContactErr">Số điện thoại gồm 10 số.</span></div>
+     </div>
+     <label class="chk"><input type="checkbox" id="aRemember">Nhớ tên và liên hệ trên thiết bị này khi lưu nháp</label>
+     <div class="fbtns"><button type="button" class="btn ghost" id="aDraft">Lưu bản nháp</button><button class="btn pri" type="submit">Gửi yêu cầu tìm sách</button></div>
+     <p class="hint">Bản demo: yêu cầu chưa được gửi đi.</p>
+    </form>
+    
+   </div>
+  </div>
+ </section>
+</main>
+
+<section id="article" class="t-light bg-cream" aria-live="polite"><div class="art-wrap" id="artWrap"></div></section>
+
+<footer class="t-dark bg-deep">
+ <div class="wrap fgrid">
+  <div>
+   <span class="flogo"><img src="img/logo-teal.png" alt="Nhà sách Mão since 1974"></span>
+   <p class="ftag">Giữ ký ức. Tiếp tình yêu sách.</p><div class="fst"><svg class="art art-stair" viewBox="0 0 280 385" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g opacity="0.6"><path d="M140 326L238.9867243619654 321.6292747225086L239.46791347957546 316.55737994805725Z" fill="var(--sbg,#F7F2E8)" /><path d="M238.9867243619654 321.6292747225086v4L239.46791347957546 320.55737994805725v-4" /><path d="M238.9867243619654 321.6292747225086V255.62927472250863" stroke-width="1.35" /></g><g opacity="1"><path d="M140 309L237.06659926938786 315.0798242684105L220.13474136858758 309.13103270895374Z" fill="var(--sbg,#F7F2E8)" /><path d="M237.06659926938786 315.0798242684105v4L220.13474136858758 313.13103270895374v-4" /><path d="M237.06659926938786 315.0798242684105V249.0798242684105" stroke-width="1.35" /></g><g opacity="1"><path d="M140 292L213.20843708483142 307.1562717924321L182.69030398476102 298.6781760991693Z" fill="var(--sbg,#F7F2E8)" /><path d="M213.20843708483142 307.1562717924321v4L182.69030398476102 302.6781760991693v-4" /><path d="M213.20843708483142 307.1562717924321V241.1562717924321" stroke-width="1.35" /></g><g opacity="1"><path d="M140 275L172.8044247283164 295.80724798788987L135.59742440418697 283.7190892299312Z" fill="var(--sbg,#F7F2E8)" /><path d="M172.8044247283164 295.80724798788987v4L135.59742440418697 287.7190892299312v-4" /><path d="M172.8044247283164 295.80724798788987V229.80724798788987" stroke-width="1.35" /></g><g opacity="1"><path d="M140 258L124.98627927259227 279.75557485210345L89.49957161396273 263.79250500935433Z" fill="var(--sbg,#F7F2E8)" /><path d="M124.98627927259227 279.75557485210345v4L89.49957161396273 267.79250500935433v-4" /><path d="M124.98627927259227 279.75557485210345V213.75557485210345" stroke-width="1.35" /></g><g opacity="1"><path d="M140 241L80.5613871572101 258.78692088403096L54.81532844262519 239.5598611891171Z" fill="var(--sbg,#F7F2E8)" /><path d="M80.5613871572101 258.78692088403096v4L54.81532844262519 243.5598611891171v-4" /><path d="M80.5613871572101 258.78692088403096V192.78692088403096" stroke-width="1.35" /></g><g opacity="1"><path d="M140 224L49.570225110211325 233.79824217992117L39.38368604601257 212.65580871605127Z" fill="var(--sbg,#F7F2E8)" /><path d="M49.570225110211325 233.79824217992117v4L39.38368604601257 216.65580871605127v-4" /><path d="M49.570225110211325 233.79824217992117V167.79824217992117" stroke-width="1.35" /></g><g opacity="0.6"><path d="M140 207L39.01711045215757 206.5950612474728L46.69235230546822 185.31876401919044Z" fill="var(--sbg,#F7F2E8)" /><path d="M39.01711045215757 206.5950612474728v4L46.69235230546822 189.31876401919044v-4" /><path d="M39.01711045215757 206.5950612474728V140.5950612474728" stroke-width="1.35" /></g><g opacity="0.6"><path d="M140 190L51.28715425675371 179.48340058502248L75.08949443093165 159.88500416694012Z" fill="var(--sbg,#F7F2E8)" /><path d="M51.28715425675371 179.48340058502248v4L75.08949443093165 163.88500416694012v-4" /><path d="M51.28715425675371 179.48340058502248V113.48340058502248" stroke-width="1.35" /></g><g opacity="0.6"><path d="M140 173L83.60720202871988 154.74859818054983L118.15706994493168 138.26064452602935Z" fill="var(--sbg,#F7F2E8)" /><path d="M83.60720202871988 154.74859818054983v4L118.15706994493168 142.26064452602935v-4" /><path d="M83.60720202871988 154.74859818054983V88.74859818054983" stroke-width="1.35" /></g><g opacity="0.6"><path d="M140 156L128.67259477955946 134.13879792006378L166.161369454131 121.49083733309311Z" fill="var(--sbg,#F7F2E8)" /><path d="M128.67259477955946 134.13879792006378v4L166.161369454131 125.49083733309311v-4" /><path d="M128.67259477955946 134.13879792006378V68.13879792006378" stroke-width="1.35" /></g><g opacity="0.6"><path d="M140 139L176.29809613369147 118.46985131793944L208.25293381260292 109.5235566762556Z" fill="var(--sbg,#F7F2E8)" /><path d="M176.29809613369147 118.46985131793944v4L208.25293381260292 113.5235566762556v-4" /><path d="M176.29809613369147 118.46985131793944V52.469851317939444" stroke-width="1.35" /></g><g opacity="0.6"><path d="M140 122L215.719859174718 107.44092679015317L234.9186420590076 101.22135687950826Z" fill="var(--sbg,#F7F2E8)" /><path d="M215.719859174718 107.44092679015317v4L234.9186420590076 105.22135687950826v-4" /><path d="M215.719859174718 107.44092679015317V41.44092679015317" stroke-width="1.35" /></g><g opacity="0.6"><path d="M140 105L238.02816514938309 99.7025006470485L240.131773354285 94.61844677561331Z" fill="var(--sbg,#F7F2E8)" /><path d="M238.02816514938309 99.7025006470485v4L240.131773354285 98.61844677561331v-4" /><path d="M238.02816514938309 99.7025006470485V33.702500647048495" stroke-width="1.35" /></g><path d="M136 31h8v315h-8z" fill="var(--sbg,#F7F2E8)" /><ellipse cx="140" cy="30" rx="7" ry="3" /><circle cx="140" cy="19" r="9" fill="var(--sbg,#F7F2E8)" /><path d="M135 15q4-6 9-1" opacity=".4" /><path d="M238.99 255.63 L240.25 254.56 L240.90 253.51 L240.94 252.46 L240.37 251.41 L239.18 250.34 L237.39 249.25 L235.01 248.12 L232.06 246.95 L228.54 245.72 L224.48 244.43 L219.91 243.07 L214.86 241.62 L209.35 240.08 L203.41 238.45 L197.10 236.71 L190.43 234.86 L183.46 232.90 L176.22 230.81 L168.76 228.60 L161.13 226.26 L153.37 223.79 L145.53 221.19 L137.66 218.46 L129.80 215.59 L122.00 212.59 L114.31 209.45 L106.77 206.19 L99.44 202.80 L92.36 199.29 L85.56 195.66 L79.10 191.91 L73.01 188.06 L67.32 184.11 L62.08 180.07 L57.31 175.94 L53.04 171.74 L49.30 167.47 L46.11 163.14 L43.50 158.76 L41.47 154.34 L40.04 149.89 L39.22 145.42 L39.01 140.94 L39.41 136.46 L40.43 132.00 L42.05 127.56 L44.27 123.15 L47.07 118.78 L50.43 114.47 L54.34 110.22 L58.77 106.04 L63.70 101.94 L69.08 97.92 L74.90 94.00 L81.12 90.19 L87.69 86.48 L94.58 82.89 L101.75 79.41 L109.15 76.06 L116.74 72.84 L124.47 69.75 L132.29 66.79 L140.16 63.96 L148.03 61.27 L155.85 58.71 L163.58 56.28 L171.16 53.99 L178.55 51.82 L185.71 49.77 L192.59 47.84 L199.14 46.03 L205.34 44.32 L211.15 42.72 L216.52 41.21 L221.42 39.79 L225.83 38.45 L229.72 37.18 L233.06 35.97 L235.84 34.82 L238.03 33.70" stroke-width="2.8" /><path d="M238.99 255.63 L240.25 254.56 L240.90 253.51 L240.94 252.46 L240.37 251.41 L239.18 250.34 L237.39 249.25 L235.01 248.12 L232.06 246.95 L228.54 245.72 L224.48 244.43 L219.91 243.07 L214.86 241.62 L209.35 240.08 L203.41 238.45 L197.10 236.71 L190.43 234.86 L183.46 232.90 L176.22 230.81 L168.76 228.60 L161.13 226.26 L153.37 223.79 L145.53 221.19 L137.66 218.46 L129.80 215.59 L122.00 212.59 L114.31 209.45 L106.77 206.19 L99.44 202.80 L92.36 199.29 L85.56 195.66 L79.10 191.91 L73.01 188.06 L67.32 184.11 L62.08 180.07 L57.31 175.94 L53.04 171.74 L49.30 167.47 L46.11 163.14 L43.50 158.76 L41.47 154.34 L40.04 149.89 L39.22 145.42 L39.01 140.94 L39.41 136.46 L40.43 132.00 L42.05 127.56 L44.27 123.15 L47.07 118.78 L50.43 114.47 L54.34 110.22 L58.77 106.04 L63.70 101.94 L69.08 97.92 L74.90 94.00 L81.12 90.19 L87.69 86.48 L94.58 82.89 L101.75 79.41 L109.15 76.06 L116.74 72.84 L124.47 69.75 L132.29 66.79 L140.16 63.96 L148.03 61.27 L155.85 58.71 L163.58 56.28 L171.16 53.99 L178.55 51.82 L185.71 49.77 L192.59 47.84 L199.14 46.03 L205.34 44.32 L211.15 42.72 L216.52 41.21 L221.42 39.79 L225.83 38.45 L229.72 37.18 L233.06 35.97 L235.84 34.82 L238.03 33.70" transform="translate(0 4)" opacity=".45" stroke-width=".8" /><path d="M45 354q94 34 195-4M45 358q94 34 195-4" opacity=".65" /><g opacity=".65"><path d="M54 340l7 1v21l-7-1zM56 346h3" /></g><g opacity=".65"><path d="M65 342l7 1v21l-7-1zM67 348h3" /></g><g opacity=".65"><path d="M77 344l7 1v21l-7-1zM79 350h3" /></g><g opacity=".65"><path d="M91 340l7 1v21l-7-1zM93 346h3" /></g><g opacity=".65"><path d="M103 342l7 1v21l-7-1zM105 348h3" /></g><g opacity=".65"><path d="M116 344l7 1v21l-7-1zM118 350h3" /></g><g opacity=".65"><path d="M151 340l7 1v21l-7-1zM153 346h3" /></g><g opacity=".65"><path d="M163 342l7 1v21l-7-1zM165 348h3" /></g><g opacity=".65"><path d="M178 344l7 1v21l-7-1zM180 350h3" /></g><g opacity=".65"><path d="M192 340l7 1v21l-7-1zM194 346h3" /></g><g opacity=".65"><path d="M207 342l7 1v21l-7-1zM209 348h3" /></g><g opacity=".65"><path d="M220 344l7 1v21l-7-1zM222 350h3" /></g></svg><span>Một vòng cầu thang.<br>Bao câu chuyện ở lại.</span></div>
+   
+  </div>
+  <div>
+   <h4>Mục lục</h4>
+   <ol class="toc">
+    <li><small>01</small><a href="#chuyen">Chuyện nhà sách</a></li>
+    <li><small>02</small><a href="#ky-uc">Ký ức bạn đọc</a></li>
+    <li><small>03</small><a href="#almanach">Almanach House</a></li>
+    <li><small>04</small><a href="#tu-sach">Tủ sách</a></li>
+    <li><small>05</small><a href="#phim">Phim &amp; lời kể</a></li>
+    <li><small>06</small><a href="#lien-he">Liên hệ</a></li>
+   </ol>
+  </div>
+  <div>
+   <h4>Liên lạc và tư liệu</h4>
+   <div class="flinks">
+    <a href="https://www.facebook.com/nhasachmaodinhle/" target="_blank" rel="noopener">Facebook Nhà sách Mão ↗</a>
+    <a href="#phim">Nguồn tư liệu</a>
+    <a href="#" id="aboutLink">Về trang sách này</a>
+   </div>
+   <p class="fnote">Một nơi giữ lại câu chuyện, hình ảnh và lời kể về Nhà sách Mão. Ảnh Almanach House: Tư liệu Almanach. Ảnh bạn đọc: Tư liệu được chia sẻ.</p>
+  </div>
+ </div>
+ <div class="wrap fbar"><span>Nhà sách Mão · Câu chuyện viết tiếp · Bản demo</span><i>Mỗi cuốn sách, thêm một cuộc gặp.</i></div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer t-light" id="drawer" aria-label="Giỏ sách">
+ <div class="dh"><h3>Giỏ sách</h3><button class="x" id="closeCart" aria-label="Đóng">×</button></div>
+ <div class="items" id="items"></div>
+ <div class="df">
+  <div class="tot"><span>Tạm tính</span><span id="sub">0đ</span></div>
+  <div class="tot"><span>Phí giao hàng</span><span id="ship">0đ</span></div>
+  <div class="tot big"><span>Tổng</span><span id="total">0đ</span></div>
+  <button class="btn pri" id="toCheckout">Đặt hàng</button>
+ </div>
+</aside>
+<dialog id="co" class="t-light"><div class="dl"><div class="dlh"><h3>Đặt sách</h3><button class="x" data-close aria-label="Đóng">×</button></div><div class="steps"><span data-s="1">1 · Giỏ sách</span><span data-s="2">2 · Thông tin</span><span data-s="3">3 · Xác nhận</span></div><div id="coBody"></div></div></dialog>
+<dialog id="qv" class="t-light"><div class="dl"><div class="dlh"><h3>Chi tiết sách</h3><button class="x" data-close aria-label="Đóng">×</button></div><div id="qvBody"></div></div></dialog>
+<dialog id="vd" class="t-light vd"><div class="dl"><div class="dlh"><div><small id="vdEy">Tư liệu được chia sẻ</small><h3 id="vdT"></h3></div><button class="x" data-close aria-label="Đóng">×</button></div><div class="vbox"><video id="vdV" controls playsinline preload="none"></video></div><p class="vdesc" id="vdD"></p><p class="vcap" id="vdC"></p></div></dialog>
+<dialog id="about" class="t-light"><div class="dl about"><div class="dlh"><h3>Về trang sách này</h3><button class="x" data-close aria-label="Đóng">×</button></div>
+ <p>Đây là bản demo thiết kế website lưu giữ câu chuyện Nhà sách Mão và tiếp tục kết nối bạn đọc với sách. Chưa phải website chính thức.</p>
+ <p>Các mốc thời gian và câu chuyện được dẫn từ báo chí trong mục Báo chí. Thông tin về địa điểm mới đến từ nhà sách và sẽ được cập nhật trên fanpage.</p>
+ <p>Ảnh Almanach House: Tư liệu Almanach. Ảnh bạn đọc và không gian: Tư liệu được chia sẻ. Ảnh có logo báo đài thuộc về các cơ quan đó. Hình cánh cửa và cầu thang là đồ họa minh họa.</p>
+ <button class="btn pri" data-close>Đã hiểu</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<template id="spinesTpl"><svg class="art art-spines" viewBox="0 0 132 70" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g><rect x="0" y="22" width="14" height="46" /><path d="M3 30h8M3 62h8" /></g><g><rect x="16" y="10" width="12" height="58" /><path d="M19 18h6M19 62h6" /></g><g><rect x="30" y="28" width="18" height="40" /><path d="M33 36h12M33 62h12" /></g><g><rect x="50" y="6" width="11" height="62" /><path d="M53 14h5M53 62h5" /></g><g><rect x="63" y="18" width="15" height="50" /><path d="M66 26h9M66 62h9" /></g><g><rect x="80" y="12" width="13" height="56" /><path d="M83 20h7M83 62h7" /></g><path d="M96 68l22-48 12 5-22 48" /><path d="M0 68h132" /></svg></template>
+
+<script>
+var FB='https://www.facebook.com/nhasachmaodinhle/';
+var SOURCES=[
+ {n:1,o:'VietNamNet',t:'Vay vàng để bán sách, lãi cả sách lẫn vàng',u:'https://vietnamnet.vn/vay-vang-de-ban-sach-lai-ca-sach-lan-vang-87896.html',tag:'Khởi nghiệp',d:'Những năm bán sách vỉa hè, căn gác 18 m² và cách ông bà xoay vốn làm sách.'},
+ {n:2,o:'VietNamNet',t:'Một cuốn sách "thần" thu lãi trên 500 cây vàng',u:'https://vietnamnet.vn/mot-cuon-sach-than-thu-lai-tren-500-cay-vang-88817.html',tag:'Almanach',d:'Câu chuyện cuốn Almanach và cách nó giúp nhà sách mở rộng.'},
+ {n:3,o:'Sài Gòn Giải Phóng',t:'Tiệm sách cũ và giá trị văn hóa lịch sử',u:'https://www.sggp.org.vn/tiem-sach-cu-va-gia-tri-van-hoa-lich-su-post750305.html',tag:'Văn hóa đọc',d:'Tiệm sách cũ như nơi giữ giá trị văn hóa, qua lời người tiếp nối.'},
+ {n:4,o:'Đại Đoàn Kết',t:'Vắng bóng người đàn bà khởi sinh phố sách Đinh Lễ',u:'https://daidoanket.vn/vang-bong-nguoi-dan-ba-khoi-sinh-pho-sach-dinh-le-10070622.html',tag:'Người sáng lập',d:'Bài viết về bà Mão, người khởi đầu phố sách Đinh Lễ.'},
+ {n:5,o:'Báo Pháp luật',t:'Chủ tiệm Mão – Đinh Lễ "bật mí" chuyện "ăn lộc" sách thần',u:'https://baophapluat.vn/chu-tiem-mao-dinh-le-bat-mi-chuyen-an-loc-sach-than-post153400.html',tag:'Người sáng lập',d:'Ông bà Mão kể về nghề sách, bản quyền Almanach và gác sách 200 m².'},
+ {n:6,o:'Thông tấn xã Việt Nam',t:'Tiệm sách lâu đời nhất ở "phố sách Đinh Lễ", Hà Nội',u:'https://vietnam.vnanet.vn/vietnamese/tin-tuc/tiem-sach-lau-doi-nhat-o-quotpho-sach-dinh-lequot-ha-noi-242611.html',tag:'Không gian',d:'Cầu thang xoắn, chỗ ngồi đọc và người kế tục nhà sách.'},
+ {n:7,o:'VOV2',dt:'06/08/2026',t:'Hiệu sách cũ, không gian sáng tạo mang nhiều giá trị cần gìn giữ',u:'https://vov2.vov.vn/van-hoa-giai-tri/hieu-sach-cu-khong-gian-sang-tao-mang-nhieu-gia-tri-can-gin-giu-60034.vov2',tag:'Bạn đọc',d:'Người quản lý, những bạn đọc trở lại và bộ sách tìm lại sau 13 năm.'},
+ {n:8,o:'VnExpress',dt:'19/01/2025',t:'Nhà sách lâu đời bậc nhất Hà Nội biến thành homestay',u:'https://vnexpress.net/nha-sach-lau-doi-bac-nhat-ha-noi-bien-thanh-homestay-4840492.html',tag:'Almanach House',d:'Hai căn Almanach House ra đời từ kho sách và căn phòng đầu tiên của nhà sách.',img:'a2'},
+ {n:9,o:'Hà Nội Online',dt:'19/05/2024',t:'Nhà sách bị ẩn giấu | Nhịp sống Hà Nội',u:'https://hanoionline.vn/nha-sach-bi-an-giau-nhip-song-ha-noi-19-05-2024-246238436.htm',tag:'Nhịp sống',d:'Một nhà sách sâu trong ngõ, cuối tuần đông mà vẫn yên tĩnh.'},
+ {n:10,o:'Hà Nội Online',dt:'16/08/2024',t:'Nhà sách Mão, nhà sách lâu đời bậc nhất Hà Nội | Chuyện Hà Nội',u:'https://hanoionline.vn/nha-sach-mao-nha-sach-lau-doi-bac-nhat-ha-noi-chuyen-ha-noi-16-08-2024-246259227.htm',tag:'Phố sách',d:'Nơi đầu tiên hình thành nên phố sách Đinh Lễ như ngày nay.'},
+ {n:11,o:'Hà Nội Online',dt:'14/09/2024',t:'Có gì đặc biệt trong nhà sách lâu đời nhất phố Đinh Lễ? | HANOI Review',u:'https://hanoionline.vn/co-gi-dac-biet-trong-nha-sach-lau-doi-nhat-pho-dinh-le-hanoi-review-14-09-2024-246265480.htm',tag:'Hai thế hệ',d:'Hơn 30 năm, hai thế hệ và kỷ niệm của bạn đọc 7x, 8x.'},
+ {n:12,o:'Lao Động',t:'Bên trong homestay ẩn mình giữa nhà sách ở Hà Nội',u:'https://laodong.vn/du-lich/nghi-duong/ben-trong-homestay-an-minh-giua-nha-sach-o-ha-noi-1470729.html',tag:'Almanach House',d:'Bên trong không gian Almanach House.'},
+ {n:13,o:'Tiền Phong',t:'Hiệu sách lâu đời phố Đinh Lễ – chốn dừng chân yên tĩnh, điểm check-in yêu thích của giới trẻ',u:'https://tienphong.vn/post-1640001.html',tag:'Giới trẻ',d:'Tầng hai có chỗ ngồi đọc cả ngày, nơi người trẻ tìm đến.'}
+];
+var MEDIA=[
+ {k:'video',own:1,v:'video/loi-ke-nghe-sach.mp4',poster:'v1poster',port:1,dur:'2:24',nm:'Tư liệu được chia sẻ',t:'Những ngày làm sách',mt:'Lời kể của ông Lê Luy',d:'Một lời kể về những ngày làm sách: đưa sách đến người đọc, dành chỗ cho người muốn đọc và cùng nhau trò chuyện về tri thức.',cap:'Video được cung cấp cho dự án Nhà sách Mão · 2:24. Hình ảnh ghi lại căn gác cũ.'},
+ {k:'video',own:1,v:'video/mot-vong-can-gac.mp4',poster:'v2poster',port:1,dur:'1:30',nm:'Tư liệu được chia sẻ',t:'Một vòng căn gác cũ',mt:'Đi qua những gian sách',d:'Một vòng quanh căn gác Đinh Lễ: những giá sách cao kín tường, lối đi hẹp và chiếc cầu thang xoắn.',cap:'Video được cung cấp cho dự án Nhà sách Mão · 1:30.'},
+ {k:'video',logo:'logo-hanoionline.png',nm:'Hà Nội Online',th:'th-hanoireview',t:'Có gì đặc biệt trong nhà sách lâu đời nhất phố Đinh Lễ?',mt:'HANOI Review · 14.09.2024',u:'https://hanoionline.vn/co-gi-dac-biet-trong-nha-sach-lau-doi-nhat-pho-dinh-le-hanoi-review-14-09-2024-246265480.htm',go:'Xem tại Hà Nội Online'},
+ {k:'audio',logo:'logo-hanoionline.png',nm:'Hà Nội Online',th:'th-chuyenhanoi',thcap:'Ảnh minh họa',t:'Nhà sách Mão, nhà sách lâu đời bậc nhất Hà Nội',mt:'Chuyện Hà Nội / FM96 · 16.08.2024',u:'https://hanoionline.vn/nha-sach-mao-nha-sach-lau-doi-bac-nhat-ha-noi-chuyen-ha-noi-16-08-2024-246259227.htm',go:'Nghe tại Hà Nội Online'},
+ {k:'video',logo:'logo-hanoionline.png',nm:'Hà Nội Online',th:'th-angiau',t:'Nhà sách bị ẩn giấu',mt:'Nhịp sống Hà Nội · 19.05.2024',u:'https://hanoionline.vn/nha-sach-bi-an-giau-nhip-song-ha-noi-19-05-2024-246238436.htm',go:'Xem tại Hà Nội Online'},
+ {k:'audio',logo:'logo-vov2.png',nm:'VOV2',th:'th-vov2',t:'Hiệu sách cũ, không gian sáng tạo mang nhiều giá trị cần gìn giữ',mt:'Ý Dịu / VOV2 · 06.08.2026',u:'https://vov2.vov.vn/van-hoa-giai-tri/hieu-sach-cu-khong-gian-sang-tao-mang-nhieu-gia-tri-can-gin-giu-60034.vov2',go:'Nghe tại VOV2'}
+];
+var STORIES=[
+ {id:'ky-niem-cuoi',img:'wedding',tag:'Khoảnh khắc',date:'',t:'Một kỷ niệm cưới giữa những kệ sách',p:'Có những đôi bạn trẻ chọn căn gác Đinh Lễ để ghi lại một ngày đặc biệt. Trong tấm ảnh cưới của họ có cả những cuốn sách cũ.',cr:'Tư liệu được chia sẻ',
+  body:['Giữa những giá sách cao kín tường, có những đôi bạn trẻ đã chọn căn gác Đinh Lễ làm nơi lưu lại một ngày quan trọng của mình.','Với họ, Mão không chỉ là nơi mua sách. Đó là nơi từng hẹn nhau đọc sách, từng cùng tìm một cuốn sách cũ, và nay trở thành phông nền cho một kỷ niệm riêng.','Câu chuyện đầy đủ đang được nhà sách cùng bạn đọc bổ sung.']},
+ {id:'tro-lai-khi-lam-me',img:'binh',tag:'Qua lời bạn đọc',date:'06/08/2026',t:'Trở lại Mão khi đã làm mẹ',p:'Chị Tạ Thanh Bình ghé vào buổi trưa, ngồi đọc gần ba tiếng để nhớ lại thời sinh viên.',src:7,cr:'Ảnh: VOV2',
+  body:['Chị Tạ Thanh Bình là khách quen của nhà sách từ thời sinh viên. Giờ đã là mẹ của hai con nhỏ, chị vẫn tranh thủ một buổi trưa để quay lại căn gác.','Chị ngồi đọc gần ba tiếng đồng hồ. Với chị, mỗi lần lên gác là một lần sống lại những năm tháng sinh viên, khi nơi này là chỗ đọc sách quen thuộc.']},
+ {id:'13-nam-tim-sach',num:'13',numl:'năm',tag:'Qua lời người quản lý',date:'06/08/2026',t:'13 năm tìm lại bộ sách của bố',p:'Một vị khách ở Hải Phòng nhờ tìm lại bộ sách bố từng dành dụm mua cho anh, theo lời anh Vũ Văn Vụ.',src:7,
+  body:['Anh Vũ Văn Vụ, người quản lý nhà sách hơn mười năm, kể về một vị khách ở Hải Phòng. Anh nhờ tìm lại bộ sách mà người bố từng dành dụm tiền mua cho anh, bộ sách đã hỏng sau một trận lụt.','Cuộc tìm kiếm kéo dài 13 năm. Ngày nhận lại bộ sách, người con đã bật khóc.','Với anh Vụ, sách cũ không chỉ mang thông tin mà còn mang theo kỷ niệm của những người từng giữ nó.']},
+ {id:'ngoi-doc-ca-ngay',img:'r4',tag:'Giới trẻ',date:'',t:'Ngồi đọc cả ngày trên tầng hai',p:'Tầng hai có bàn ghế để khách ngồi đọc mà không bị tính phí, nơi nhiều bạn trẻ tìm đến.',src:13,cr:'Tư liệu được chia sẻ',
+  body:['Tầng hai của nhà sách có bàn ghế để khách ngồi đọc, không tính phí. Nhiều bạn trẻ tìm đến đây để đọc, để học, hoặc chỉ để tìm một góc yên tĩnh giữa phố.','Không gian giữ nhiều nét cũ, từ cách bày kệ đến mùi giấy của những cuốn sách đã qua nhiều năm.']},
+ {id:'doc-nho-thoi-sinh-vien',img:'r2',tag:'Qua lời người tiếp nối',date:'',t:'Những người từng được đọc nhờ',p:'Có những sinh viên từng được bà Mão cho đọc sách khi chưa đủ tiền mua. Nhiều năm sau, họ quay lại.',src:3,cr:'Tư liệu được chia sẻ',
+  body:['Chị Lê Ngọc Anh kể, có những vị khách quay lại nhà sách sau nhiều năm. Thời sinh viên, họ từng được bà Mão cho ngồi đọc khi chưa đủ tiền mua sách.','Một chỗ ngồi, một cuốn sách — những điều giản dị ấy được nhiều người mang theo suốt những năm tháng sau này.']}
+];
+var TIMELINE=[
+ {y:'Đầu thập niên 1990',h:'Một chiếc bàn sách bên Bưu điện',ps:['Ông Lê Luy là nhà giáo, từng công tác trong ngành công an; bà Phạm Thị Mão làm ở Tổng công ty Phát hành sách Trung ương. Khi nghỉ hưu, hai ông bà bày một bàn sách nhỏ sát tường Bưu điện Bờ Hồ.','Vốn ít, bán hết đến đâu bà lại đạp xe đi lấy sách đến đó. Mùa lịch cuối năm, ông bà vay vàng làm vốn rồi trả khi bán xong.'],fx:[['Hơn chục cuốn','trên bàn sách đầu tiên'],['Tháng 10–12','mùa lịch bận rộn nhất']],s:[1,4],img:'founders',cap:'Ông Lê Luy và bà Phạm Thị Mão · Tư liệu nhà sách'},
+ {y:'1993',h:'Lên căn gác 18 m²',ps:['Sau ba năm bán vỉa hè, ông bà mua lại một phòng tập thể 18 m² trên tầng 2, số 5 Đinh Lễ, của một giảng viên đại học.','Bà bày sách trên gác; ông vẫn ngồi ở vỉa hè đầu ngõ để chỉ đường cho khách vào cửa hàng.'],fx:[['18 m²','căn phòng đầu tiên'],['Tầng 2','khu tập thể số 5 Đinh Lễ']],s:[7,5,1],img:'door-old',cap:'Lối lên gác · Ảnh: Công Đạt / Báo Ảnh Việt Nam'},
+ {y:'1995',h:'Cuốn Almanach',ps:['Bản dịch Almanach – Những nền văn minh thế giới hoàn thành khoảng 1994–1995, nhưng chưa nơi nào dám in một cuốn sách đồ sộ như vậy.','Ông bà xin phép phát hành và đặt in tại Nhà xuất bản Văn hóa – Thông tin. Suốt những năm 1995–2000, mỗi đợt in đều bán hết.'],fx:[['22.000 cuốn','mỗi đợt in'],['1995–2000','5 năm liền bán hết']],s:[2,5],img:'almanach-cover',cap:'Almanach – Những nền văn minh thế giới · Tư liệu được chia sẻ'},
+ {y:'Những năm sau',h:'Từ một gian thành sáu gian',ps:['Mỗi năm, ông bà mua thêm một gian liền kề, đến khi đủ sáu gian: năm gian sách và một gian sinh hoạt, khoảng 200 m².','Gác sách được làm theo lối kiến trúc kiểu Pháp, hai tầng nối với nhau bằng chiếc cầu thang xoắn. Ông bà cũng biên dịch và xuất bản hơn 500 đầu sách.'],fx:[['6 gian','5 gian sách, 1 gian sinh hoạt'],['~200 m²','gác sách lúc rộng nhất'],['500+','đầu sách biên dịch, xuất bản']],s:[2,5,3],img:'stairs-real',cap:'Cầu thang xoắn · Tư liệu được chia sẻ',noyear:1},
+ {y:'2017',h:'Thế hệ thứ hai bước tiếp',ps:['Chị Lê Ngọc Anh, con gái hai cụ, tiếp nối gác sách của gia đình với mong muốn giữ gìn và phát triển nơi này thành chỗ lui tới của nhiều thế hệ bạn đọc.','Cùng anh Vũ Văn Vụ, người quản lý hơn mười năm, nhà sách vẫn nhận lời đi tìm những cuốn sách cũ mà bạn đọc còn nhớ.'],fx:[['02','thế hệ giữ nghề sách'],['10+ năm','anh Vụ quản lý nhà sách']],s:[8,7],img:'ngocanh',cap:'Chị Lê Ngọc Anh · Tư liệu nhà sách'},
+ {y:'12/2024',h:'Almanach House mở cửa',ps:['Căn phòng nơi nhà sách mở đầu tiên và kho sách cũ trở thành hai căn Almanach House, nơi khách có thể ở giữa những giá sách.','Ý tưởng được ấp ủ bảy năm, qua ba lần thay đổi, trước khi chọn mô hình lưu trú. Tên gọi lấy theo cuốn Almanach.'],fx:[['02 căn','House 1 và House 2'],['~40 m²','mỗi căn'],['07 năm','ấp ủ ý tưởng']],s:[8,12],img:'a40',cap:'Almanach House · Tư liệu Almanach'},
+ {y:'Hôm nay',h:'Một chương mới',ps:['Mão rời căn gác 5 Đinh Lễ. Những bức ảnh, lời kể và ký ức của bạn đọc được giữ lại ở đây; địa điểm mới sẽ được cập nhật trên fanpage của nhà sách.'],fx:[],s:[],door:1,now:1}
+];
+var BOOKS=[
+ {id:'b1',t:'Ngôi Nhà Bên Bờ Biển Xanh Thẳm',a:'TJ Klune',g:'Văn học',p:136000,s:'Mới',img:'book-3',f:1},
+ {id:'b2',t:'Con Mèo Giữa Đám Bồ Câu',a:'Agatha Christie',g:'Văn học',p:88100,s:'Cũ đẹp',img:'book-4',f:1},
+ {id:'b7',t:'Một Năm Một Chiếc Xe Đạp',a:'',g:'Khám phá',p:159000,s:'Bản cũ',img:'book-2',f:1},
+ {id:'b10',t:'Tư Duy Ngược',a:'Nguyễn Anh Dũng',g:'Góc suy ngẫm',p:69500,s:'Cũ đẹp',img:'book-12',f:1},
+ {id:'b3',t:'Sa Môn Không Hải, tập 1',a:'Yumemakura Baku',g:'Văn học',p:99000,s:'Cũ đẹp',img:'book-5'},
+ {id:'b4',t:'Sa Môn Không Hải, tập 2',a:'Yumemakura Baku',g:'Văn học',p:128000,s:'Cũ đẹp',img:'book-6'},
+ {id:'b5',t:'Sa Môn Không Hải, tập 3',a:'Yumemakura Baku',g:'Văn học',p:100000,s:'Cũ đẹp',img:'book-7',sold:1},
+ {id:'b6',t:'Sa Môn Không Hải, tập 4',a:'Yumemakura Baku',g:'Văn học',p:110000,s:'Cũ vừa',img:'book-8'},
+ {id:'b8',t:'Một Đời Quản Trị',a:'Phan Văn Trường',g:'Góc suy ngẫm',p:160000,s:'Mới',img:'book-10',f:1},
+ {id:'b9',t:'Quản Trị Bằng Văn Hóa',a:'Giản Tư Trung',g:'Góc suy ngẫm',p:182500,s:'Mới',img:'book-9'},
+ {id:'b11',t:'Làm Điều Quan Trọng',a:'John Doerr',g:'Góc suy ngẫm',p:150000,s:'Cũ đẹp',img:'book-11'},
+ {id:'b12',t:'The Shadow Keeper',a:'',g:'Ngoại văn',p:85000,s:'Bản cũ',img:'book-1'},
+ {id:'x1',t:'Almanach – Những nền văn minh thế giới',a:'Nhà sách Mão phát hành',g:'Mão phát hành',p:0,s:'Bìa đang cập nhật',ph:1},
+ {id:'x2',t:'Thăng Long Thi Văn Tuyển',a:'Nhà sách Mão phát hành',g:'Mão phát hành',p:0,s:'Bìa đang cập nhật',ph:1}
+];
+var GENRES=['Tất cả','Mão chọn giới thiệu','Văn học','Khám phá','Góc suy ngẫm','Ngoại văn','Mão phát hành'];
+var SAMPLES=[{n:'Lời nhắn trên bảng ký ức',t:'Giữa Hà Nội vội vàng, Mão luôn là góc để người ta được thong thả.',s:1}];
+var SHIP=25000,FREE=300000;
+
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function norm(s){return String(s).toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function money(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+'đ'}
+function byId(id){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i].id===id)return BOOKS[i]}
+function src(n){for(var i=0;i<SOURCES.length;i++)if(SOURCES[i].n===n)return SOURCES[i]}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var tT;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('on')},2400)}
+var DOORSVG=$('.bigdoor .art').outerHTML;
+var SPINES=$('#spinesTpl').innerHTML;
+var STAIRSVG=$('.fst .art').outerHTML;
+
+/* timeline (pinned) */
+$('#timeline').innerHTML=TIMELINE.map(function(x,i){
+ var chips=x.s.length?x.s.map(function(n){var s=src(n);return '<a class="chip" href="'+s.u+'" target="_blank" rel="noopener">'+esc(s.o)+'</a>'}).join(''):'<span class="chip pend">Theo thông tin từ nhà sách</span>';
+ var th=x.img?'<img class="thumb" src="img/'+x.img+'.jpg" alt="" loading="lazy">':'';
+ var fx=x.fx.length?'<div class="facts">'+x.fx.map(function(f){return '<span><b>'+esc(f[0])+'</b>'+esc(f[1])+'</span>'}).join('')+'</div>':'';
+ return '<li data-i="'+i+'"'+(x.now?' class="now"':'')+'><div class="card">'+th+'<div class="y">'+esc(x.y)+'</div><h3>'+esc(x.h)+'</h3>'+x.ps.map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+fx+chips+'</div></li>';
+}).join('');
+$('#stage').innerHTML=TIMELINE.map(function(x,i){
+ var inner=x.door?'<div class="doorpane">'+DOORSVG+'</div>':'<img src="img/'+x.img+'.jpg" alt="" '+(i<2?'':'loading="lazy"')+'>';
+ return '<figure data-i="'+i+'"'+(i===0?' class="on"':'')+'>'+inner+(x.noyear?'':'<span class="yearbig">'+esc(x.y.replace('Đầu thập niên ','')+(x.y.indexOf('thập niên')>-1?'s':''))+'</span>')+(x.cap?'<figcaption>'+esc(x.cap)+'</figcaption>':'<figcaption>Đồ họa minh họa</figcaption>')+'</figure>';
+}).join('');
+$('#prog').innerHTML=TIMELINE.map(function(_,i){return '<i'+(i===0?' class="on"':'')+'></i>'}).join('');
+var tlCur=-1,tlCards=$$('#timeline .card');
+function setActive(i){
+ if(i===tlCur)return;tlCur=i;
+ $$('#timeline li').forEach(function(li){li.classList.toggle('on',+li.dataset.i===i)});
+ $$('#stage figure').forEach(function(f){f.classList.toggle('on',+f.dataset.i===i)});
+ $$('#prog i').forEach(function(b,k){b.classList.toggle('on',k<=i)});
+}
+/* chọn thẻ có tâm gần "dòng đọc" (45% màn hình) nhất – đúng cả khi cuộn nhanh hay cuộn ngược */
+function tlSync(){
+ if(document.body.classList.contains('reading'))return;
+ var line=innerHeight*0.45,best=0,bd=Infinity;
+ for(var i=0;i<tlCards.length;i++){var r=tlCards[i].getBoundingClientRect();var d=Math.abs((r.top+r.bottom)/2-line);if(d<bd){bd=d;best=i}}
+ setActive(best);
+}
+var tlTick=false;
+function tlReq(){if(!tlTick){tlTick=true;requestAnimationFrame(function(){tlTick=false;tlSync()})}}
+addEventListener('scroll',tlReq,{passive:true});addEventListener('resize',tlReq);addEventListener('load',tlSync);
+tlSync();
+
+/* stories */
+function srcLink(st){return '<a class="more" href="#bai/'+st.id+'">Đọc câu chuyện →</a>'}
+var f=STORIES[0];
+$('#featStory').innerHTML='<img src="img/'+f.img+'.jpg" alt="Một đôi bạn đọc chụp ảnh giữa các giá sách" loading="lazy"><div class="meta">'+esc(f.tag)+(f.date?'<span class="d">'+f.date+'</span>':'')+'</div><h3>'+esc(f.t)+'</h3><p>'+esc(f.p)+'</p>'+srcLink(f);
+$('#storyList').innerHTML=STORIES.slice(1).map(function(s){return '<article class="si">'+(s.num?'<div class="num" aria-hidden="true"><span>'+s.num+'<small>'+s.numl+'</small></span></div>':'<img src="img/'+s.img+'.jpg" alt="" loading="lazy">')+'<div><div class="meta">'+esc(s.tag)+(s.date?'<span class="d">'+s.date+'</span>':'')+'</div><h4>'+esc(s.t)+'</h4><p>'+esc(s.p)+'</p>'+srcLink(s)+'</div></article>'}).join('');
+
+/* phim & lời kể */
+var IC={video:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>',audio:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>',text:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h6"/></svg>'};
+var FMT={video:'VIDEO',audio:'ÂM THANH',text:'BÀI VIẾT'};
+var PLAY='<span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>';
+function mark(m){return '<div class="mark">'+(m.logo?'<img src="img/'+m.logo+'" alt="">':'')+'<span class="nm">'+esc(m.nm)+'</span><span class="fmt">'+IC[m.k]+FMT[m.k]+'</span></div>'}
+var MEDIA_ALL=MEDIA.concat(SOURCES.filter(function(s){return [7,9,10,11].indexOf(s.n)<0}).map(function(s){return {k:'text',nm:s.o,t:s.t,mt:(s.dt?s.dt.replace(/\//g,'.'):'')+(s.dt?' · ':'')+s.tag,u:s.u,go:'Đọc bài tại '+s.o}}));
+$('#media').innerHTML=MEDIA_ALL.map(function(m,i){
+ var hide=i>=6?' hide':'';
+ var th=m.poster||m.th?'<div class="th'+(m.port?' port':'')+'"><img src="img/'+(m.poster||m.th)+'.jpg" alt="" loading="lazy">'+(m.k==='video'?PLAY:'')+(m.dur?'<span class="dur">'+m.dur+'</span>':'')+(m.thcap?'<span class="dur">'+m.thcap+'</span>':'')+'</div>':'';
+ var bd='<div class="bd">'+mark(m)+'<h3>'+esc(m.t)+'</h3><span class="mt">'+esc(m.mt||'')+'</span><span class="go">'+(m.own?'Xem thước phim ▸':esc(m.go)+' ↗')+'</span></div>';
+ if(m.own)return '<button type="button" class="mc'+hide+'" data-video="'+i+'">'+th+bd+'</button>';
+ return '<a class="mc'+(th?'':' txt')+hide+'" href="'+m.u+'" target="_blank" rel="noopener">'+th+bd+'</a>';
+}).join('');
+var moreN=MEDIA_ALL.length-6;
+$('#mediaMore').textContent='Xem thêm '+moreN+' bài báo';
+$('#mediaMore').onclick=function(){var open=this.getAttribute('aria-expanded')==='true';$$('#media .mc').forEach(function(c,i){if(i>=6)c.classList.toggle('hide',open)});this.setAttribute('aria-expanded',String(!open));this.textContent=open?'Xem thêm '+moreN+' bài báo':'Thu gọn'};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-video]');if(!b)return;var m=MEDIA_ALL[+b.getAttribute('data-video')];
+ $('#vdT').textContent=m.t;$('#vdD').textContent=m.d;$('#vdC').textContent=m.cap;var v=$('#vdV');v.poster='img/'+m.poster+'.jpg';v.src=m.v;$('#vd').showModal();try{v.play()}catch(err){}});
+$('#vd').addEventListener('close',function(){var v=$('#vdV');v.pause();v.removeAttribute('src');v.load()});
+
+/* bài post (trang con) */
+var artY=0;
+function storyById(id){for(var i=0;i<STORIES.length;i++)if(STORIES[i].id===id)return STORIES[i]}
+function showArticle(id){
+ var st=storyById(id);if(!st)return false;
+ if(!document.body.classList.contains('reading'))artY=scrollY;
+ var s=st.src?src(st.src):null;
+ var hero=st.num?'<div class="art-hero num">'+st.num+' '+st.numl+'</div>':'<figure class="art-hero" style="margin-left:-60px;margin-right:-60px"><img src="img/'+st.img+'.jpg" alt=""></figure>';
+ var rel=STORIES.filter(function(x){return x.id!==id}).slice(0,3);
+ $('#artWrap').innerHTML='<nav class="crumb" aria-label="Đường dẫn"><a href="#cau-chuyen">← Câu chuyện gắn với Mão</a></nav>'+
+  '<span class="eyebrow">'+esc(st.tag)+'</span><h1>'+esc(st.t)+'</h1><div class="art-meta">'+(st.date?'<span>'+st.date+'</span>':'')+(s?'<span>Theo '+esc(s.o)+'</span>':'')+(st.cr?'<span>'+esc(st.cr)+'</span>':'')+'</div>'+hero+
+  '<div class="art-body">'+st.body.map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'</div>'+
+  (s?'<div class="art-src">Câu chuyện được kể lại theo bài <a href="'+s.u+'" target="_blank" rel="noopener">“'+esc(s.t)+'”</a> của '+esc(s.o)+(s.dt?', '+s.dt:'')+'.</div>':'')+
+  '<div class="orn">'+STAIRSVG+'</div><div class="art-rel"><h2>Câu chuyện khác</h2><div class="rel">'+rel.map(function(r){return '<a href="#bai/'+r.id+'">'+(r.num?'<span class="n">'+r.num+' '+r.numl+'</span>':'<img src="img/'+r.img+'.jpg" alt="" loading="lazy">')+'<b>'+esc(r.t)+'</b></a>'}).join('')+'</div></div>'+
+  '<p class="wpnote">Bản demo: trên WordPress, đây là trang bài viết (post) thuộc chuyên mục “Câu chuyện bạn đọc”.</p>';
+ document.body.classList.add('reading');scrollTo(0,0);document.title=st.t+' · Nhà sách Mão';return true;
+}
+function route(){
+ var h=location.hash;
+ if(h.indexOf('#bai/')===0){if(showArticle(decodeURIComponent(h.slice(5))))return}
+ if(document.body.classList.contains('reading')){
+  document.body.classList.remove('reading');document.title='Nhà sách Mão · since 1974 (bản demo)';
+  var el=h&&document.getElementById(h.slice(1));
+  if(el){el.scrollIntoView()}else{scrollTo(0,artY)}
+  tlSync();
+ }
+}
+addEventListener('hashchange',route);route();
+
+document.addEventListener('click',function(e){
+ var a=e.target.closest('[data-src]');if(a){var s=src(+a.getAttribute('data-src'));if(s){e.preventDefault();window.open(s.u,'_blank','noopener')}return}
+ var ad=e.target.closest('[data-add]');if(ad){addCart(ad.getAttribute('data-add'));return}
+ var q=e.target.closest('[data-qv]');if(q){openQV(q.getAttribute('data-qv'));return}
+ var k=e.target.closest('[data-ask]');if(k){e.preventDefault();var d=k.closest('dialog');if(d)d.close();location.hash='tim-sach';setTimeout(function(){$('#aBook').focus({preventScroll:true})},400);return}
+ var c=e.target.closest('[data-close]');if(c){c.closest('dialog').close()}
+});
+$$('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)d.close()})});
+$('#aboutLink').onclick=function(e){e.preventDefault();$('#about').showModal()};
+
+/* nav */
+$('#menuBtn').onclick=function(){$('#mob').classList.toggle('on')};
+$$('#mob a').forEach(function(a){a.onclick=function(){$('#mob').classList.remove('on')}});
+var nio=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){$$('.links a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
+['chuyen','ky-uc','cau-chuyen','phim','almanach','tu-sach','lien-he'].forEach(function(id){var el=document.getElementById(id);if(el)nio.observe(el)});
+
+/* memories */
+var mems=load('maoMem4',[]);
+function renderMems(){$('#mems').innerHTML=mems.slice().reverse().concat(SAMPLES).map(function(m){return '<div class="mem"><p>'+esc(m.t)+'</p><small>'+esc(m.n||'Một bạn đọc')+(m.y?' · lần đầu đến Mão: '+esc(m.y):'')+'</small></div>'}).join('')}
+renderMems();
+$('#memForm').addEventListener('submit',function(e){
+ e.preventDefault();var t=$('#mText').value.trim(),fl=$('#mText').closest('.field');
+ if(t.length<10){fl.classList.add('bad');$('#mText').focus();return}
+ fl.classList.remove('bad');mems.push({n:$('#mName').value.trim(),y:$('#mYear').value.trim(),t:t});save('maoMem4',mems);this.reset();renderMems();$('#mems').scrollTop=0;toast('Ký ức của bạn đã lên bức tường');
+});
+
+/* shop */
+var filt={g:'Tất cả',q:''};var cart=load('maoCart4',{});
+$('#filters').innerHTML=GENRES.map(function(g){return '<button type="button" data-g="'+g+'"'+(g==='Tất cả'?' class="on"':'')+'>'+g+'</button>'}).join('');
+$('#filters').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;filt.g=b.getAttribute('data-g');$$('#filters button').forEach(function(x){x.classList.toggle('on',x===b)});renderGrid()});
+$('#q').addEventListener('input',function(){filt.q=this.value;renderGrid()});
+function coverHTML(b){return b.ph?'<div class="ph">'+esc(b.t)+'</div>':'<img src="img/'+b.img+'.jpg" alt="Bìa sách '+esc(b.t)+'" loading="lazy">'}
+function renderGrid(){
+ var nq=norm(filt.q.trim());
+ var list=BOOKS.filter(function(b){var okG=filt.g==='Tất cả'||(filt.g==='Mão chọn giới thiệu'?b.f:b.g===filt.g);return okG&&(!nq||norm(b.t+' '+b.a+' '+b.g).indexOf(nq)>-1)});
+ var h=list.map(function(b){
+  var tag=b.sold?'<span class="tag sold">Đã hết</span>':(b.ph?'':'<span class="tag">'+esc(b.s)+'</span>');
+  var btn=b.ph?'<button class="add" data-ask>Hỏi Mão</button>':'<button class="add" data-add="'+b.id+'"'+(b.sold?' disabled':'')+'>'+(b.sold?'Đã hết':'Thêm vào giỏ')+'</button>';
+  return '<article class="book"><button class="cv" data-qv="'+b.id+'" aria-label="Xem nhanh '+esc(b.t)+'">'+tag+coverHTML(b)+'</button><div class="in"><span class="g">'+esc(b.g)+'</span><h3>'+esc(b.t)+'</h3><p class="a">'+esc(b.a||'\u00a0')+'</p><div class="bt"><span class="p">'+(b.p?money(b.p):'Liên hệ')+'</span>'+btn+'</div></div></article>';
+ }).join('');
+ if(!list.length)h='<div class="empty">Chưa thấy cuốn này trong tủ. <a href="#tim-sach" data-ask>Nhờ Mão tìm giúp</a>.</div>';
+ h+='<div class="ask">'+SPINES+'<div><h3>Chưa thấy cuốn bạn cần?</h3><p>Kể cho Mão nghe tên sách, hoặc chỉ một chi tiết bạn còn nhớ.</p></div><button class="btn sm" data-ask>Nhờ Mão tìm sách</button></div>';
+ $('#grid').innerHTML=h;
+}
+renderGrid();
+
+$('#stripCovers').innerHTML=BOOKS.filter(function(b){return b.f}).slice(0,4).map(function(b){return '<img src="img/'+b.img+'.jpg" alt="" loading="lazy">'}).join('');
+function openQV(id){
+ var b=byId(id);
+ $('#qvBody').innerHTML='<div class="qv"><div class="cv">'+coverHTML(b)+'</div><div><span style="color:#6b7d74;font-size:13px">'+esc(b.g)+'</span><h3 style="font-size:24px;margin:4px 0;line-height:1.25">'+esc(b.t)+'</h3><p style="margin:0 0 14px;color:#4d6158">'+esc(b.a||'')+'</p><div class="summary"><div><span>Tình trạng</span><b>'+esc(b.sold?'Đã hết':b.s)+'</b></div><div><span>Giá</span><b>'+(b.p?money(b.p):'Liên hệ')+'</b></div></div>'+(b.ph?'<button class="btn pri" data-ask>Hỏi Mão về cuốn này</button>':'<button class="btn pri" data-add="'+b.id+'"'+(b.sold?' disabled':'')+'>'+(b.sold?'Đã hết':'Thêm vào giỏ')+'</button>')+'</div></div>';
+ $('#qv').showModal();
+}
+function count(){var n=0;for(var k in cart)n+=cart[k];return n}
+function subtotal(){var s=0;for(var k in cart){var b=byId(k);if(b)s+=b.p*cart[k]}return s}
+function shipFee(){var s=subtotal();return s===0||s>=FREE?0:SHIP}
+function addCart(id){var b=byId(id);if(!b||b.sold||b.ph)return;cart[id]=(cart[id]||0)+1;save('maoCart4',cart);renderCart();toast('Đã thêm “'+b.t+'” vào giỏ');if($('#qv').open)$('#qv').close()}
+function renderCart(){
+ $('#cc').textContent=count();var ks=Object.keys(cart).filter(byId);
+ $('#items').innerHTML=ks.length?ks.map(function(k){var b=byId(k);return '<div class="it"><img src="img/'+b.img+'.jpg" alt=""><div><b>'+esc(b.t)+'</b><small>'+money(b.p)+'</small></div><div class="qty"><button data-dec="'+k+'" aria-label="Bớt">−</button><span>'+cart[k]+'</span><button data-inc="'+k+'" aria-label="Thêm">+</button></div></div>'}).join(''):'<p style="color:#6b7d74;padding:24px 0">Giỏ sách đang trống. <a href="#tu-sach" id="emptyGo">Vào tủ sách</a></p>';
+ var s=subtotal();$('#sub').textContent=money(s);$('#ship').textContent=s>=FREE?'Miễn phí':money(shipFee());$('#total').textContent=money(s+shipFee());
+ $('#toCheckout').disabled=!ks.length;var eg=$('#emptyGo');if(eg)eg.onclick=closeCart;
+}
+$('#items').addEventListener('click',function(e){var i=e.target.closest('[data-inc]'),d=e.target.closest('[data-dec]');if(i)cart[i.getAttribute('data-inc')]++;if(d){var k=d.getAttribute('data-dec');cart[k]--;if(cart[k]<=0)delete cart[k]}if(i||d){save('maoCart4',cart);renderCart()}});
+function openCart(){$('#drawer').classList.add('on');$('#scrim').classList.add('on')}
+function closeCart(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on')}
+$('#openCart').onclick=openCart;$('#closeCart').onclick=closeCart;$('#scrim').onclick=closeCart;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeCart()});
+renderCart();
+
+/* checkout */
+var info=load('maoInfo4',{name:'',phone:'',addr:'',note:'',pay:'cod'});
+var GH='class="btn ghost"';
+function setStep(n){$$('.steps span').forEach(function(s){s.classList.toggle('on',+s.getAttribute('data-s')<=n)})}
+function step1(){setStep(1);var ks=Object.keys(cart);
+ $('#coBody').innerHTML='<div class="summary">'+ks.map(function(k){var b=byId(k);return '<div><span>'+esc(b.t)+' × '+cart[k]+'</span><b>'+money(b.p*cart[k])+'</b></div>'}).join('')+'<div style="border-top:1px solid #eee;margin-top:6px;padding-top:10px"><span>Phí giao hàng</span><b>'+(shipFee()?money(shipFee()):'Miễn phí')+'</b></div><div><span><b>Tổng</b></span><b>'+money(subtotal()+shipFee())+'</b></div></div><p class="hint">Miễn phí giao hàng cho đơn từ '+money(FREE)+'.</p><div class="dlf"><button '+GH+' data-close>Chọn thêm sách</button><button class="btn pri" id="n1">Tiếp tục</button></div>';
+ $('#n1').onclick=step2}
+function step2(){setStep(2);
+ $('#coBody').innerHTML='<form id="f2" novalidate><div class="row2"><div class="field"><label for="cName">Họ tên người nhận</label><input id="cName" value="'+esc(info.name)+'"><span class="err">Bạn điền họ tên nhé.</span></div><div class="field"><label for="cPhone">Số điện thoại</label><input id="cPhone" inputmode="tel" value="'+esc(info.phone)+'"><span class="err">Số điện thoại gồm 10 số.</span></div></div><div class="field"><label for="cAddr">Địa chỉ giao sách</label><input id="cAddr" value="'+esc(info.addr)+'"><span class="err">Bạn điền địa chỉ nhé.</span></div><div class="field"><label for="cNote">Ghi chú (không bắt buộc)</label><input id="cNote" value="'+esc(info.note)+'" placeholder="Ví dụ: gói làm quà"></div><div class="opts"><label class="opt"><input type="radio" name="pay" value="cod"'+(info.pay!=='bank'?' checked':'')+'><span><b>Trả tiền khi nhận sách</b>Thanh toán cho người giao</span></label><label class="opt"><input type="radio" name="pay" value="bank"'+(info.pay==='bank'?' checked':'')+'><span><b>Chuyển khoản</b>Mão gửi thông tin sau khi xác nhận</span></label></div><div class="dlf"><button type="button" '+GH+' id="b2">Quay lại</button><button class="btn pri" type="submit">Xem lại đơn</button></div></form>';
+ $('#b2').onclick=step1;
+ $('#f2').addEventListener('submit',function(e){e.preventDefault();var ok=true;
+  function chk(id,c){var f=$('#'+id).closest('.field');f.classList.toggle('bad',!c);if(!c)ok=false}
+  chk('cName',$('#cName').value.trim().length>1);chk('cPhone',/^0\d{9}$/.test($('#cPhone').value.replace(/[\s.]/g,'')));chk('cAddr',$('#cAddr').value.trim().length>5);
+  if(!ok){var b=$('#f2 .field.bad input');if(b)b.focus();return}
+  info={name:$('#cName').value.trim(),phone:$('#cPhone').value.trim(),addr:$('#cAddr').value.trim(),note:$('#cNote').value.trim(),pay:$('input[name=pay]:checked').value};save('maoInfo4',info);step3()})}
+function step3(){setStep(3);
+ $('#coBody').innerHTML='<div class="summary"><div><span>Người nhận</span><b>'+esc(info.name)+' · '+esc(info.phone)+'</b></div><div><span>Giao đến</span><b style="text-align:right">'+esc(info.addr)+'</b></div><div><span>Thanh toán</span><b>'+(info.pay==='bank'?'Chuyển khoản':'Trả tiền khi nhận')+'</b></div><div><span>Số sách</span><b>'+count()+' cuốn</b></div><div><span><b>Tổng</b></span><b>'+money(subtotal()+shipFee())+'</b></div></div><div class="dlf"><button '+GH+' id="b3">Sửa thông tin</button><button class="btn pri" id="ok3">Xác nhận đặt sách</button></div>';
+ $('#b3').onclick=step2;
+ $('#ok3').onclick=function(){var code='MAO-'+String(Date.now()).slice(-6);cart={};save('maoCart4',cart);renderCart();
+  $('#coBody').innerHTML='<div class="done"><div class="ic">✓</div><h3 style="font-size:22px;margin:0 0 6px">Mão đã nhận đơn của bạn</h3><p style="color:#4d6158;margin:0 0 14px">Mã đơn <code>'+code+'</code>. Mão sẽ gọi xác nhận trước khi giao.</p><p class="hint">Bản demo: đây là mô phỏng, chưa có đơn hàng thật.</p><button class="btn pri" data-close style="margin-top:10px">Xong</button></div>'}}
+$('#toCheckout').onclick=function(){closeCart();step1();$('#co').showModal()};
+
+/* ask form */
+var CH={zalo:['Số điện thoại dùng Zalo','Số điện thoại của bạn','tel','Số điện thoại gồm 10 số.'],phone:['Số điện thoại','Số điện thoại của bạn','tel','Số điện thoại gồm 10 số.'],email:['Email','ten@email.com','email','Email chưa đúng.']};
+function chSet(){var c=CH[$('input[name=ch]:checked').value];$('#aContactLbl').textContent=c[0];$('#aContact').placeholder=c[1];$('#aContact').inputMode=c[2];$('#aContactErr').textContent=c[3]}
+$$('input[name=ch]').forEach(function(r){r.onchange=chSet});
+var draft=load('maoAskDraft',null);
+if(draft){$('#aBook').value=draft.book||'';$('#aMsg').value=draft.msg||'';if(draft.name!=null){$('#aName').value=draft.name;$('#aContact').value=draft.contact||'';$('#aRemember').checked=true}var r=$('input[name=ch][value="'+(draft.ch||'zalo')+'"]');if(r)r.checked=true;chSet()}
+$('#aDraft').onclick=function(){var d={book:$('#aBook').value,msg:$('#aMsg').value,ch:$('input[name=ch]:checked').value};if($('#aRemember').checked){d.name=$('#aName').value;d.contact=$('#aContact').value}save('maoAskDraft',d);toast('Đã lưu bản nháp trên thiết bị này')};
+$('#askForm').addEventListener('submit',function(e){e.preventDefault();var ok=true;
+ function chk(id,c){var f=$('#'+id).closest('.field');f.classList.toggle('bad',!c);if(!c)ok=false}
+ var ch=$('input[name=ch]:checked').value,v=$('#aContact').value.trim();
+ chk('aBook',$('#aBook').value.trim().length>2);
+ chk('aContact',ch==='email'?/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v):/^0\d{9}$/.test(v.replace(/[\s.]/g,'')));
+ if(!ok)return;this.reset();chSet();save('maoAskDraft',null);toast('Mão đã nhận yêu cầu tìm sách của bạn');
+});
+</script>
+</body>
+</html>
