@@ -167,6 +167,7 @@ h1 em{font-style:normal;color:var(--gold)}
 .bento figure:hover img{transform:scale(1.04)}
 .bento .w2{grid-column:span 2}.bento .h2{grid-row:span 2}
 .bento figcaption,.almgrid figcaption{position:absolute;left:10px;bottom:10px;font-size:11.5px;background:rgba(18,34,29,.72);padding:3px 9px;border-radius:99px;color:#EFE6D2}
+[hidden]{display:none!important}
 .memo{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:28px;align-items:start}
 .wallhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
 .wallhead h3,.mform h3{margin:0;font-size:22px}
@@ -641,7 +642,7 @@ body.reading #article{display:block}
     <article class="fbig" id="featStory"></article>
     <div class="slist" id="storyList"></div>
    </div>
-   <div class="next"><a href="#viet-ky-uc">Bạn cũng có một kỷ niệm? Viết lên bức tường →</a></div>
+   <div class="next" hidden><a href="#viet-ky-uc">Bạn cũng có một kỷ niệm? Viết lên bức tường →</a></div>
   </div>
  </section>
 
@@ -675,7 +676,8 @@ body.reading #article{display:block}
     <figure><img src="img/n-bench.jpg" alt="Hai người lớn tuổi ngồi trên ghế gỗ xanh" loading="lazy" style="object-position:50% 30%"><figcaption>Tư liệu được chia sẻ</figcaption></figure>
     <figure><img src="img/n-visit.jpg" alt="Hai bạn đọc chụp ảnh giữa các kệ sách" loading="lazy" style="object-position:50% 25%"><figcaption>Tư liệu được chia sẻ</figcaption></figure>
    </div>
-   <div class="memo" id="viet-ky-uc">
+   <!-- TẠM ẨN: Bức tường ký ức. Bỏ thuộc tính hidden để hiện lại -->
+   <div class="memo" id="viet-ky-uc" hidden>
     <div class="wallside">
      <div class="wallhead"><h3>Bức tường ký ức</h3><span class="wcount" id="memCount"></span></div>
      <div class="wall" id="mems"></div>
@@ -775,7 +777,7 @@ body.reading #article{display:block}
     <span class="eyebrow">06 · Mão hôm nay</span>
     <h2>Theo dõi Mão. <span>Tiếp những trang sách.</span></h2>
     <p class="lead2">Bạn có thể hỏi sách, đặt sách hoặc gửi lại một bức ảnh, một kỷ niệm về Mão. Mỗi lời nhắn là một cách nối tiếp câu chuyện nhà sách.</p>
-    <div class="pills"><a href="#tim-sach">Hỏi và đặt sách</a><a href="#viet-ky-uc">Chia sẻ ký ức</a><a href="https://www.facebook.com/nhasachmaodinhle/" target="_blank" rel="noopener">Gửi ảnh và tư liệu</a></div>
+    <div class="pills"><a href="#tim-sach">Hỏi và đặt sách</a><a href="#viet-ky-uc" hidden>Chia sẻ ký ức</a><a href="https://www.facebook.com/nhasachmaodinhle/" target="_blank" rel="noopener">Gửi ảnh và tư liệu</a></div>
     <p class="oldloc">Số 5 Đinh Lễ là địa điểm cũ, được nhắc đến trên trang như một phần lịch sử nhà sách. Địa điểm mới sẽ được cập nhật trên fanpage.</p>
     <a class="fb" href="https://www.facebook.com/nhasachmaodinhle/" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.5-1 1-1h2V2h-3c-3 0-4 2-4 4.3V8H7.5v3.6H10V22h4V11.6h2.8L17 8z"/></svg>Theo dõi Nhà sách Mão trên Facebook</a>
     <div class="bigdoor"><svg class="art art-arch" viewBox="0 0 160 240" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 236V58a66 50 0 0 1 132 0v178" /><path d="M22 236V62a58 44 0 0 1 116 0v174" /><path d="M22 70h116" /><path d="M80 70L31.5 49.0" /><path d="M80 70L52.0 33.6" /><path d="M80 70L80.0 28.0" /><path d="M80 70L108.0 33.6" /><path d="M80 70L128.5 49.0" /><path d="M80 70v166" /><rect x="30" y="82" width="42" height="64" /><rect x="88" y="82" width="42" height="64" /><rect x="35" y="87" width="32" height="54" /><rect x="93" y="87" width="32" height="54" /><rect x="30" y="160" width="42" height="64" /><rect x="88" y="160" width="42" height="64" /><path d="M73 150v10M87 150v10" stroke-width="2" /><path d="M4 236h152" /></svg><p>Một cánh cửa khép lại,<br>một chương mới mở ra.</p></div>
